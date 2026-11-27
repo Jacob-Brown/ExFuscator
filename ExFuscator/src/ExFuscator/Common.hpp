@@ -29,6 +29,6 @@ This file is a part of ExFuscator by kYro
 
 namespace astra {
 
-constexpr const char* kVersion = "6.1";
+constexpr const char* kVersion = "2.7";
 
 }
