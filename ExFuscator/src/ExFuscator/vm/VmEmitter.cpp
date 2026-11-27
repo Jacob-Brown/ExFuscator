@@ -6,7 +6,6 @@ This file is a part of ExFuscator by kYro
 
 */
 
-
 #include "astra/vm/VmEmitter.hpp"
 #include <chrono>
 #include <cstdio>
@@ -381,16 +380,20 @@ std::string emitVmOutput(const VmBuild& b, std::uint64_t seed,
 local @K31@=@E31@ local @K31B@=@E31B@ local @K31H@=@E31H@ local @K32@=@E32@
 local @K24@=@E24@ local @K23@=@E23@ local @K16@=@E16@
 local @ENV@=getfenv and getfenv(1) or _G
-local @STR@,@MTH@,@TBL@,@SEL@,@BYT@,@CHR@,@SUB@,@CAT@,@FLR@,@UPK@,@SLN@,@SRP@
+local @STR@,@MTH@,@TBL@,@SEL@,@BYT@,@CHR@,@SUB@,@CAT@,@FLR@,@UPK@,@SLN@,@SRP@,@ERR@,@NXT@,@GMTM@,@XP@,@TFN@,@TTB@,@TST@,@GTB@,@GTF@
 @JK1@
-local @ERR@=@ENV@["\101\114\114\111\114"]
-local function @WP@() @ERR@("\069\088\070\049",0) end
-if type(@ENV@)~="table" then @WP@() end
-@STR@=@ENV@["\115\116\114\105\110\103"] @MTH@=@ENV@["\109\097\116\104"] @TBL@=@ENV@["\116\097\098\108\101"]
-if type(@STR@)~="table" or type(@MTH@)~="table" or type(@TBL@)~="table" then @WP@() end
-@BYT@=@STR@.byte @CHR@=@STR@.char @SUB@=@STR@.sub @SLN@=@STR@.len @SRP@=@STR@.rep @CAT@=@TBL@.concat @FLR@=@MTH@.floor
-if type(@BYT@)~="function" or type(@CHR@)~="function" or type(@SUB@)~="function" or type(@SLN@)~="function" or type(@SRP@)~="function" or type(@CAT@)~="function" or type(@FLR@)~="function" then @WP@() end
-if @BYT@("\065\090",1)~=65 or @BYT@("\065\090",2)~=90 or @SUB@("\097\113\119\122",2,3)~="\113\119" or @CHR@(88)~="\088" or @SLN@("\097\113\055")~=3 or @SRP@("\107\050",3)~="\107\050\107\050\107\050" or @FLR@(9.7)~=9 or @FLR@(-0.5)~=-1 then @WP@() end
+@STR@=getmetatable("").__index
+@BYT@=@STR@.byte @CHR@=@STR@.char @SUB@=@STR@.sub @SLN@=@STR@.len @SRP@=@STR@.rep
+local function @D1@(v,n) local r="" for i=1,n do r=@CHR@(v%256)..r v=(v-v%256)/256 end return r end
+local @TFN@=@TFNX@ local @TTB@=@TTBX@ local @TST@=@TSTX@ local @GTB@={[@TTB@]=1} local @GTF@={[@TFN@]=1}
+@TBL@=@TBLFE@ @CAT@=@CATFE@ @MTH@=@MTHFE@ @FLR@=@FLRFE@
+@ERR@=@ERRFE@ @NXT@=@NXTFE@ @GMTM@=@GMTFE@ @XP@=@XPFE@
+local function @WP@() @ERR@(@EXF1X@,0) end
+@GUARD_ENV@
+@GUARD_STRM@
+@GUARD_FNA@
+@PROBE_A@
+@GUARD_FNB@
 local @XT@={}
 for t1=0,15 do @XT@[t1]={} for t2=0,15 do local t3=0 for t4=0,3 do t3=t3+((@FLR@(t1/2^t4)%2+@FLR@(t2/2^t4)%2)%2)*2^t4 end @XT@[t1][t2]=t3 end end
 local function @BX@(x,y) return @XT@[x%16][y%16]+16*@XT@[@FLR@(x/16)%16][@FLR@(y/16)%16] end
@@ -399,6 +402,7 @@ local @AT@={} local @OT@={}
 for t1=0,15 do @AT@[t1]={} @OT@[t1]={} for t2=0,15 do local t3=0 local t4b=0 for t5=0,3 do local ba=@FLR@(t1/2^t5)%2 local bb=@FLR@(t2/2^t5)%2 t3=t3+ba*bb*2^t5 t4b=t4b+(ba+bb-ba*bb)*2^t5 end @AT@[t1][t2]=t3 @OT@[t1][t2]=t4b end end
 local function @A8@(x,y) return @AT@[x%16][y%16]+16*@AT@[@FLR@(x/16)%16][@FLR@(y/16)%16] end
 local function @O8@(x,y) return @OT@[x%16][y%16]+16*@OT@[@FLR@(x/16)%16][@FLR@(y/16)%16] end
+@GUARD_TABS@
 local function @ANDF@(x,y) return @A8@(x%256,y%256)+256*@A8@(@FLR@(x/256)%256,@FLR@(y/256)%256)+65536*@A8@(@FLR@(x/65536)%256,@FLR@(y/65536)%256)+16777216*@A8@(@FLR@(x/16777216),@FLR@(y/16777216)) end
 local function @ORF@(x,y) return @O8@(x%256,y%256)+256*@O8@(@FLR@(x/256)%256,@FLR@(y/256)%256)+65536*@O8@(@FLR@(x/65536)%256,@FLR@(y/65536)%256)+16777216*@O8@(@FLR@(x/16777216),@FLR@(y/16777216)) end
 local function @X8@(x,y) return @XT@[x%16][y%16]+16*@XT@[@FLR@(x/16)%16][@FLR@(y/16)%16] end
@@ -886,7 +890,7 @@ local function @MX@(k,i)
  return a
 end
 local @K@=@KDEF@
-local @ALN@="" local @APL@={@POOL@}
+local @ALN@="" local @APL@={} local @APC@=0 for t1=32,126 do if t1~=34 and t1~=92 then @APC@=@APC@+1 @APL@[@APC@]=@CHR@(t1) end end
 local @AST@=@MX@(@K@[3],404)
 for t1=92,1,-1 do @AST@=@LM@(@AST@) local aj=@AST@%(t1+1) @APL@[t1+1],@APL@[aj+1]=@APL@[aj+1],@APL@[t1+1] end
 for t1=1,93 do @ALN@=@ALN@..@APL@[t1] end
@@ -913,16 +917,28 @@ local function @D8@(s)
   if kb>2 then t[o+2]=@CHR@(@FLR@(v/65536)%256) end
   o=o+kb
  end
- return @CAT@(t)
+ local c={} local ci=0
+ for base=1,o-1,65536 do
+  local hi=base+65535 if hi>o-1 then hi=o-1 end
+  ci=ci+1 c[ci]=@CAT@(t,"",base,hi)
+ end
+ return @CAT@(c)
 end
 local @B@=@D8@("@B85@")
 if not @B@ then @WP@() end
-@SIGCHK@
 local @FD2@=0
 for t1=1,#@B@,7 do @FD2@=(@FD2@*@SFM@+@KX@(@BYT@(@B@,t1)*(t1%89+3)+t1,@FLR@(@FD2@/65536)))%4294967296 end
 @FD2@=@KX@(@FD2@,@FLR@(@FD2@/2048))
 @FD2@=(@FD2@*@CMM2@+@IVM2@)%4294967296
 @K@[2]=@MX@(@K@[2],@FD2@)
+local @WMD@=@WENC@
+local @WMP@=(function() local w9=(@FD2@*@WCMM@+@WP7@)%4294967296 local tt={} for @WMI@=1,#@WMD@ do w9=(w9*@WLG@+@WLC@)%4294967296 tt[@WMI@]=@CHR@(@FLR@(w9/16777216)%256) end return @CAT@(tt) end)()
+if #@WMD@>0 then
+ local @WMA@=0
+ for @WMI@=1,#@WMD@ do @WMA@=(@WMA@*@WCMM@+@BX@(@BYT@(@WMD@,@WMI@),@BYT@(@WMP@,@WMI@))+@WMI@*@WP7@)%4294967296 end
+ if @WMA@~=@WSEAL@ then @WP@() end
+end
+@SIGCHK@
 local @NMD@=@D8@("@NB85@")
 if not @NMD@ then @WP@() end
 local @NMS@=@MX@((@K@[1]+@K@[3])%2147483647,62)
@@ -941,8 +957,8 @@ do
 end
 @SEL@=@ENV@[@NMA@[1]]
 @UPK@=@ENV@[@NMA@[2]] or @TBL@[@NMA@[4]]
-if type(@SEL@)~="function" or type(@UPK@)~="function" then @WP@() end
-local @XP@=@ENV@["\120\112\099\097\108\108"] if type(@XP@)~="function" then @WP@() end
+@GUARD_SU@
+@GUARD_XP@
 @PININI@
 local @MHV@=@MTH@ local @SLV@=@SEL@ local @UKV@=@UPK@
 local @EF@=(@K@[4]*@EFC@+@K@[5]+@EFD@)%2147483647
@@ -1064,11 +1080,12 @@ local @MWLN@={[0]=4,3,2,4,5,4,3,4,5,6,3,3,7,8,7,6,6}
 local @DS@ local @IST@={nc=0,sc={},pr={}}
 local @CL@ local @KS@ local @GS@ local @GNV@ local @SNV@ local @PL@ local @MC@ local @RT@ local @RN@ local @TRP@ local @RNA@ local @RNB@ local @RNC@
 local @CRA@ local @JR@
+local @UV0@={}
+@CSARR@
 local @MK@={}
 local @PK@=function(...) return {n=@SEL@('#',...),...} end
-function @CL@(fr,tp)
- local vo=fr.vo if not vo then return end
- local r=fr.r local m=fr.m
+function @CL@(vo,r,m,tp)
+ if not vo then return end
  for rg,c in pairs(vo) do if rg>=tp then c.v=r[m[rg]] c.r=nil c.m=nil vo[rg]=nil end end
 end
 function @KS@(P,i) local v=P[@FK@][i] if v==nil then local e=P[@FKS@][i] if e then v=@GS@(e,P.st) P[@FK@][i]=v end end return v end
@@ -1134,20 +1151,18 @@ function @GS@(gi,ist)
  ist.sc[gi]=v
  return v
 end
-function @GNV@(nm,fr)
- local stg=fr.st
- local gm=stg.gm
- if not gm then gm={} stg.gm=gm end
+function @GNV@(nm,ist)
+ local gm=ist.gm
+ if not gm then gm={} ist.gm=gm end
  local v=gm[nm]
  if v~=nil then return v[1] end
  v=@PIN@[nm]
  gm[nm]={v}
  return v
 end
-function @SNV@(nm,val,fr)
- local stg=fr.st
- local gm=stg.gm
- if not gm then gm={} stg.gm=gm end
+function @SNV@(nm,val,ist)
+ local gm=ist.gm
+ if not gm then gm={} ist.gm=gm end
  gm[nm]={val}@GWR@
 end
 function @MC@(P,uv) return function(...) return @RN@(P,uv,P.st,...) end end
@@ -1160,6 +1175,18 @@ function @TRP@(Pq,st)
  local dmq=Pq[@FDM@] local dq=Pq[@FDQ@]
  for v2=1,@NOP@ do local vv2=@VAR@[v2] if vv2 then dmq[tq[dq[v2]]]=vv2[1+@LM@(ts+v2*@KMB@)%#vv2] else dmq[tq[dq[v2]]]=@D@[v2] end end
  Pq[@FTN@]=bq%4
+ local mpq={} local Mrq=Pq[@FNR@]+12
+ local wsq=(Pq[@FKE@]*7+bq*13+@KSB@)%2147483646+1
+ if wsq<1 then wsq=wsq+2147483646 end
+ for pv=1,3 do
+  wsq=@LM@(wsq) if wsq<1 then wsq=wsq+2147483646 end
+  local m2q={}
+  for ri=1,Mrq do m2q[ri]=ri end
+  local ws3=wsq
+  for ri=Mrq,2,-1 do ws3=(ws3*@RRA@+@RRB@)%2147483647 local rj=1+ws3%ri m2q[ri],m2q[rj]=m2q[rj],m2q[ri] end
+  mpq[pv]=m2q
+ end
+ Pq[@FMP@]=mpq
  for kk7 in pairs(Pq[@FCO@]) do Pq[@FCO@][kk7]=nil end
 end
 function @RT@(st)
@@ -1177,9 +1204,14 @@ function @RT@(st)
   if not rawequal(@TBL@,@TT@) or not rawequal(@CAT@,@TC@) then @WP@() end
   if not rawequal(@FLR@,@FRV@) or not rawequal(@SUB@,@SUV@) then @WP@() end
   if not rawequal(@MTH@,@MHV@) or not rawequal(@SEL@,@SLV@) or not rawequal(@UPK@,@UKV@) then @WP@() end
-  if @SUB@("\097\113\119\122",2,3)~="\113\119" or @FLR@(9.7)~=9 or @BYT@("\065\090",1)~=65 or @SLN@("\097\113\055")~=3 or @SRP@("\107\050",3)~="\107\050\107\050\107\050" or @SEL@("#",1,2,3)~=3 or @BYT@("\065\090",2)~=90 or @FLR@(2.5)~=2 then @WP@() end
+  @PROBE_B@
  end
  if st.nc%4==0 then for kk2,kv2 in pairs(st.sc) do st.sc[kk2]=nil end end
+ if #@WMD@>0 then
+  local @WMA2@=0
+  for @WMI@=1,#@WMD@ do @WMA2@=(@WMA2@*@WCMM@+@BX@(@BYT@(@WMD@,@WMI@),@BYT@(@WMP@,@WMI@))+@WMI@*@WP7@)%4294967296 end
+  if @WMA2@~=@WSEAL@ then @WP@() end
+ end
 end
 function @CRA@(r,m,a,b)
  local t={} local w=0
@@ -1194,12 +1226,11 @@ local function @ST0@(P,pc)
  local w1=sa%256
  return w1,zc3%251
 end
-function @JR@(fr,pc,op)
+function @JR@(P,jc,pc,op)
  local i=pc-1
- local jc=fr.jc if not jc then jc={} fr.jc=jc end
+ if not jc then jc={} end
  local s=jc[i]
- if s then return s end
- local P=fr.P
+ if s then return s,jc end
  local v=P[@FJT@][i]
  if not v then @WP@() end
  local key=P[@FKE@]
@@ -1208,7 +1239,7 @@ function @JR@(fr,pc,op)
  s=(v-m1-m2)%16777216
  if s>=8388608 then s=s-16777216 end
  jc[i]=s
- return s
+ return s,jc
 end
 local function @MV@(P,nv,st)
  local vs=P[@FVE@][1]
@@ -1338,7 +1369,7 @@ local function @CM@(P,cd,st)
   end
  end
  P[@FCK@]=(@KX@(acc2,@FLR@(acc2/2048))*@CMM2@+@IVM2@)%4294967296
- for kk4,kv4 in pairs(P[@FK@]) do if type(kv4)=="string" then P[@FK@][kk4]=nil end end
+ for kk4,kv4 in pairs(P[@FK@]) do if type(kv4)==@TST@ then P[@FK@][kk4]=nil end end
  for kk in pairs(cd) do cd[kk]=nil end
 end
 @JK2@
@@ -1398,8 +1429,8 @@ function @PL@(id,st)
  local ks={}
  local kse={}
  local @CHN@=key
- local ldx=@MTH@.ldexp
- if type(ldx)~="function" then ldx=function(m,e) return m*2^e end end
+ local ldx=@MTH@[@LDXIDX@]
+ @LDXG@
  local tw0={[0]=0,1,2,3,4,5,6}
  local ts2=(key+@KSB@)%2147483647
  if ts2<1 then ts2=ts2+2147483646 end
@@ -1448,7 +1479,7 @@ function @PL@(id,st)
    end
    if @CHN@<1 then @CHN@=@CHN@+2147483646 end
   elseif ty==5 then
-   kse[i]=r2()
+   kse[i]=@KX@(r2(),@MX@(@CHN@,i+7777)%65536)
    @CHN@=@LM@(@CHN@)
   elseif ty==1 then
    ks[i]=true
@@ -1468,6 +1499,18 @@ function @PL@(id,st)
  for v=1,mr0 do m0[v]=v end
  local ws0=key
  for v=mr0,2,-1 do ws0=@LM@(ws0) local wj=1+ws0%v m0[v],m0[wj]=m0[wj],m0[v] end
+ local mpool={}
+ local mr1=nr+12
+ local ws1=(key*3+st.nc*11+7)%2147483646+1
+ if ws1<1 then ws1=ws1+2147483646 end
+ for pv0=1,3 do
+  ws1=@LM@(ws1) if ws1<1 then ws1=ws1+2147483646 end
+  local m1={}
+  for v=1,mr1 do m1[v]=v end
+  local ws2a=ws1
+  for v=mr1,2,-1 do ws2a=(ws2a*@RRA@+@RRB@)%2147483647 local wj2=1+ws2a%v m1[v],m1[wj2]=m1[wj2],m1[v] end
+  mpool[pv0]=m1
+ end
  local km=@MX@(key,1008)%65536
  local asq=(key+@KSC@)%2147483647
  local afa=@LM@(asq)%247+3
@@ -1703,9 +1746,17 @@ function @PL@(id,st)
   if op~=@CLSID@ and (L==3 or L==7 or L==8 or L==9 or L==12 or L==13 or L==14 or L==16) then kv=@KX2@(kv,kmv) end
   local mp=@SMP@[op]
   if not mp then @WP@() end
-  return {[1]=tp2[t],[mp[1]]=a,[mp[2]]=b2v,[mp[3]]=c2v,[mp[4]]=sv,[mp[5]]=kv,[7]=op,[8]=dm[tp2[t]]}
+  local t8={[1]=tp2[t],[mp[1]]=a,[mp[2]]=b2v,[mp[3]]=c2v,[mp[4]]=sv,[mp[5]]=kv,[7]=op,[8]=dm[tp2[t]]}
+   local cl9=@CSARRV@[op]
+   if cl9 then
+    for ci=1,#cl9 do
+     local s9=cl9[ci]
+     t8[s9]=@KS@(P,t8[s9])
+    end
+   end
+   return t8
  end
- P={[@FNP@]=np,[@FVA@]=va,[@FUV@]=uvs,[@FK@]=ks,[@FKS@]=kse,[@FCO@]=code,[@FFL@]=fl,[@FKD@]=kids,[@FKE@]=key,[@FNR@]=nr,[@FRB@]=rb,[@FDM@]=dm,[@FTP@]=tp,[@FTN@]=st.nc,[@FLD@]=ld,[@FJT@]=jt,[@FM0@]=m0,[@FVE@]=@VE@,[@FVC@]=0,[@FRW@]=rw,[@FLN@]=lens,[@FOF@]=off,[@FCC@]=0,[@FLS@]=0,[@FLC@]=0,[@FCK@]=ckv,[@FKSD@]=ksd,[@FDQ@]=wq,[@FPH@]=key%@VR2@,[@FEP@]=(1+(@KEP@[id] or 0))%3,[@FAFI@]=afi,[@FAFB@]=afb,[@FAII@]=afi_inv,[@FW2@]=wv2,[@FW2I@]=wv2i,[@FW3@]=wv3,[@FW3I@]=wv3i,[@FIB@]=isaB}
+ P={[@FNP@]=np,[@FVA@]=va,[@FUV@]=uvs,[@FK@]=ks,[@FKS@]=kse,[@FCO@]=code,[@FFL@]=fl,[@FKD@]=kids,[@FKE@]=key,[@FNR@]=nr,[@FRB@]=rb,[@FDM@]=dm,[@FTP@]=tp,[@FTN@]=st.nc,[@FLD@]=ld,[@FJT@]=jt,[@FM0@]=m0,[@FMP@]=mpool,[@FVE@]=@VE@,[@FVC@]=0,[@FRW@]=rw,[@FLN@]=lens,[@FOF@]=off,[@FCC@]=0,[@FLS@]=0,[@FLC@]=0,[@FCK@]=ckv,[@FKSD@]=ksd,[@FDQ@]=wq,[@FPH@]=key%@VR2@,[@FEP@]=(1+(@KEP@[id] or 0))%3,[@FAFI@]=afi,[@FAFB@]=afb,[@FAII@]=afi_inv,[@FW2@]=wv2,[@FW2I@]=wv2i,[@FW3@]=wv3,[@FW3I@]=wv3i,[@FIB@]=isaB}
  st.pr[id]=P
  P.st=st
  return P
@@ -1713,21 +1764,15 @@ end
 @RN@=function(P,uv,st,...)
  local n4=(st.nc+P[@FPH@])%4
  if P[@FTN@]~=n4 then @TRP@(P,st) end
- local fr={}
- fr.P=P
- fr.st=st
- fr.uv=uv
+ local vo=false
+ local jc=false
+ local va=false
+ local halt=false
+ local fr=false
  local r={}
- fr.r=r
- local MR=P[@FNR@]+32
- local fk=(P[@FKE@]*3+st.nc*11+7)%2147483646+1
- local m={}
- for ri=1,MR do m[ri]=ri end
- local ws1=fk
- for ri=MR,2,-1 do ws1=@LM@(ws1) local rj=1+ws1%ri m[ri],m[rj]=m[rj],m[ri] end
- fr.m=m
- fr.vo=false
- fr.jc=false
+ local MR=P[@FNR@]+12
+ local mp=P[@FMP@]
+ local m=mp[1+(P[@FCC@]+P[@FPH@])%3]
  local rb=P[@FRB@]
  local np=P[@FNP@]
  if P[@FVA@]==1 then
@@ -1735,21 +1780,31 @@ end
   for i=1,np do r[m[rb+i]]=args[i] end
   local nv=args.n-np
   if nv<0 then nv=0 end
-  local va={n=nv}
+  va={n=nv}
   for i=1,nv do va[i]=args[np+i] end
-  fr.va=va
+ else
+ local a1,a2,a3,a4,a5,a6,a7,a8=...
+ if np<1 then
+ elseif np==1 then r[m[rb+1]]=a1
+ elseif np==2 then r[m[rb+1]]=a1 r[m[rb+2]]=a2
+ elseif np==3 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3
+ elseif np==4 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3 r[m[rb+4]]=a4
+ elseif np==5 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3 r[m[rb+4]]=a4 r[m[rb+5]]=a5
+ elseif np==6 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3 r[m[rb+4]]=a4 r[m[rb+5]]=a5 r[m[rb+6]]=a6
+ elseif np==7 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3 r[m[rb+4]]=a4 r[m[rb+5]]=a5 r[m[rb+6]]=a6 r[m[rb+7]]=a7
+ elseif np==8 then r[m[rb+1]]=a1 r[m[rb+2]]=a2 r[m[rb+3]]=a3 r[m[rb+4]]=a4 r[m[rb+5]]=a5 r[m[rb+6]]=a6 r[m[rb+7]]=a7 r[m[rb+8]]=a8
  else
   local na=select('#',...)
-  for i=1,np do if i<=na then r[m[rb+i]]=select(i,...) end end
+  for i=9,np do if i<=na then r[m[rb+i]]=select(i,...) end end
  end
+  end
  local code=P[@FCO@]
  local dm=P[@FDM@]
  local pc=1
  local tk=0
  local rc=0
- local ok2,er2
- local function dspLoop()
-  while true do
+ local rk=0
+ while true do
    local ins=code[pc]
    if not ins then ins=P[@FLD@](pc) if not ins then @WP@() end code[pc]=ins end
    pc=pc+1
@@ -1759,34 +1814,29 @@ end
    if tk>@ROT@ then
     tk=0
     @RT@(st)
-    for kk in pairs(code) do code[kk]=nil end
-    fr.jc=false
-    fk=@LM@(fk)
-    local m2={}
-    for i=1,MR do m2[i]=i end
-    local ws2=fk
-    for i=MR,2,-1 do ws2=@LM@(ws2) local j=1+ws2%i m2[i],m2[j]=m2[j],m2[i] end
-    local rz={}
-    for i=1,MR do rz[i]=r[m[i]] end
-    for i=1,MR do m[i]=m2[i] end
-    for i=1,MR do r[m[i]]=rz[i] end
-    rc=rc+1
-    if rc>=@CMK@ then rc=0 @CM@(P,code,st) end
+    rk=rk+1
+    if rk>=@RROT@ then
+     rk=0
+     for kk in pairs(code) do code[kk]=nil end
+     jc=false
+     local m2={}
+     for i=1,MR do m2[i]=i end
+     local ws2=(P[@FKE@]*(3+rc*2)+st.nc*11+tk+7)%2147483646+1
+     for i=MR,2,-1 do ws2=(ws2*@RRA@+@RRB@)%2147483647 local j=1+ws2%i m2[i],m2[j]=m2[j],m2[i] end
+     local rz={}
+     for i=1,MR do rz[i]=r[m[i]] end
+     for i=1,MR do r[m2[i]]=rz[i] end
+     m=m2
+     if vo then for rg9,c9 in pairs(vo) do if c9.r then c9.m=m2 end end end
+     rc=rc+1
+     if rc>=@CMK@ then rc=0 @CM@(P,code,st) end
+    end
    end
   end
- end
- ok2,er2=@XP@(function() return dspLoop() end,function(e)
-  for kk in pairs(code) do code[kk]=nil end
-  fr.jc=false
-  fr.vo=false
-  fr.halt=nil
-  return e
- end)
- if not ok2 then @ERR@(er2,0) end
  @CM@(P,code,st)
  P[@FCC@]=P[@FCC@]+1
- @CL@(fr,0)
- local out=fr.halt
+ @CL@(vo,r,m,0)
+ local out=halt
  if not out then @WP@() end
  if out.t then return out.f(@UPK@(out.a,1,out.n)) end
  return @UPK@(out,1,out.n)
@@ -1883,6 +1933,8 @@ return @MC@(e0,{})(...)
     const std::string vXrf = N();
     const std::string vK = N();
     const std::string vFlr = N();
+    const std::string vNxt = N();
+    const std::string vGmt = N();
     const std::string vChr = N();
     const std::string vByt = N();
     const std::string vCat = N();
@@ -1968,6 +2020,8 @@ return @MC@(e0,{})(...)
     const std::string vSub = N();
     const std::string vSm = N();
     const std::string vCra = N();
+    const std::string vUv0 = N();
+    const std::string vCsArr = N();
     const std::string vJr = N();
     const std::string vGnv = N();
     const std::string vSnv = N();
@@ -1988,15 +2042,29 @@ return @MC@(e0,{})(...)
     const std::string vTrp = N();
     const std::string vLt = N();
     const std::string vLtf = N();
+    const std::string vD1n = N();
+    const std::string vTfn = N();
+    const std::string vTtb = N();
+    const std::string vTst = N();
+    const std::string vGtb = N();
+    const std::string vGtf = N();
+    const std::string vPa = N();
+    const std::string vPb = N();
+    const std::string vApc = N();
 
-    auto escStr = [](const std::string& s) {
-        std::string o = "\"";
-        char buf[8];
-        for (size_t i = 0; i < s.size(); ++i) {
-            std::snprintf(buf, sizeof(buf), "\\%03u", (unsigned)(unsigned char)s[i]);
-            o += buf;
+    auto packBytes = [](const std::string& s) -> std::uint64_t {
+        std::uint64_t v = 0;
+        for (unsigned char c : s) v = (v << 8) | (std::uint64_t)c;
+        return v;
+    };
+    auto d1chain = [&](const std::string& s) -> std::string {
+        std::string o;
+        for (size_t i = 0; i < s.size(); i += 6) {
+            std::string ch = s.substr(i, 6);
+            if (i) o += "..";
+            o += vD1n + "(" + std::to_string(packBytes(ch)) + "," +
+                 std::to_string(ch.size()) + ")";
         }
-        o += "\"";
         return o;
     };
 
@@ -2006,7 +2074,7 @@ return @MC@(e0,{})(...)
         "return", "then", "true", "until", "while",
         "getfenv", "_G", "rawequal", "error", "tonumber", "select",
         "pairs", "type", "ipairs", "setmetatable", "unpack", "next",
-        "tostring", "pcall", "xpcall"
+        "tostring", "pcall", "xpcall", "getmetatable"
     };
     std::unordered_set<std::string> kwSet(kwList, kwList + sizeof(kwList) / sizeof(kwList[0]));
     std::unordered_map<std::string, std::string> idMap;
@@ -2141,56 +2209,57 @@ return @MC@(e0,{})(...)
         return o;
     };
 
-    const std::string fNp = escStr(N());
-    const std::string fVa = escStr(N());
-    const std::string fUv = escStr(N());
-    const std::string fK = escStr(N());
-    const std::string fKs = escStr(N());
-    const std::string fCo = escStr(N());
-    const std::string fFl = escStr(N());
-    const std::string fKid = escStr(N());
-    const std::string fKe = escStr(N());
-    const std::string fNr = escStr(N());
-    const std::string fRb = escStr(N());
-    const std::string fDm = escStr(N());
-    const std::string fLd = escStr(N());
-    const std::string fJt = escStr(N());
-    const std::string fM0 = escStr(N());
-    const std::string fVe = escStr(N());
-    const std::string fVc = escStr(N());
-    const std::string fRw = escStr(N());
-    const std::string fLn = escStr(N());
-    const std::string fOf = escStr(N());
-    const std::string fCc = escStr(N());
-    const std::string fLs = escStr(N());
-    const std::string fLcx = escStr(N());
-    const std::string fCk3 = escStr(N());
-    const std::string fDq = escStr(N());
-    const std::string fTp = escStr(N());
-    const std::string fTn = escStr(N());
-    const std::string fPh = escStr(N());
-    const std::string fEp = escStr(N());
-    const std::string fafi = escStr(N());
-    const std::string fafb = escStr(N());
-    const std::string faii = escStr(N());
-    const std::string fW2 = escStr(N());
-    const std::string fW2I = escStr(N());
-    const std::string fW3 = escStr(N());
-    const std::string fW3I = escStr(N());
-    const std::string fW4 = escStr(N());
-    const std::string fW4F = escStr(N());
+    const std::string fNp = std::to_string(packBytes(N()));
+    const std::string fVa = std::to_string(packBytes(N()));
+    const std::string fUv = std::to_string(packBytes(N()));
+    const std::string fK = std::to_string(packBytes(N()));
+    const std::string fKs = std::to_string(packBytes(N()));
+    const std::string fCo = std::to_string(packBytes(N()));
+    const std::string fFl = std::to_string(packBytes(N()));
+    const std::string fKid = std::to_string(packBytes(N()));
+    const std::string fKe = std::to_string(packBytes(N()));
+    const std::string fNr = std::to_string(packBytes(N()));
+    const std::string fRb = std::to_string(packBytes(N()));
+    const std::string fDm = std::to_string(packBytes(N()));
+    const std::string fLd = std::to_string(packBytes(N()));
+    const std::string fJt = std::to_string(packBytes(N()));
+    const std::string fM0 = std::to_string(packBytes(N()));
+    const std::string fMp = std::to_string(packBytes(N()));
+    const std::string fVe = std::to_string(packBytes(N()));
+    const std::string fVc = std::to_string(packBytes(N()));
+    const std::string fRw = std::to_string(packBytes(N()));
+    const std::string fLn = std::to_string(packBytes(N()));
+    const std::string fOf = std::to_string(packBytes(N()));
+    const std::string fCc = std::to_string(packBytes(N()));
+    const std::string fLs = std::to_string(packBytes(N()));
+    const std::string fLcx = std::to_string(packBytes(N()));
+    const std::string fCk3 = std::to_string(packBytes(N()));
+    const std::string fDq = std::to_string(packBytes(N()));
+    const std::string fTp = std::to_string(packBytes(N()));
+    const std::string fTn = std::to_string(packBytes(N()));
+    const std::string fPh = std::to_string(packBytes(N()));
+    const std::string fEp = std::to_string(packBytes(N()));
+    const std::string fafi = std::to_string(packBytes(N()));
+    const std::string fafb = std::to_string(packBytes(N()));
+    const std::string faii = std::to_string(packBytes(N()));
+    const std::string fW2 = std::to_string(packBytes(N()));
+    const std::string fW2I = std::to_string(packBytes(N()));
+    const std::string fW3 = std::to_string(packBytes(N()));
+    const std::string fW3I = std::to_string(packBytes(N()));
+    const std::string fW4 = std::to_string(packBytes(N()));
+    const std::string fW4F = std::to_string(packBytes(N()));
     const std::string vNma = N(), vApl = N(), vAst = N(), vFd2 = N(), vNmd = N(),
         vNms = N(), vTb = N(), vTbs = N(), vAggv = N(),
         vFrv = N(), vSuv = N(), vMx = N(), vStr = N(), vMth = N(), vTbl = N();
     const std::string vSt0 = N();
-    const std::string fIb = escStr(N());
+    const std::string fIb = std::to_string(packBytes(N()));
     const std::string vMw = N();
-    const std::string fKsd = escStr(N());
+    const std::string fKsd = std::to_string(packBytes(N()));
     const std::string vSln = N();
     const std::string vSrp = N();
     const std::string vSel = N();
-    const std::string fCm = escStr(N());
-    const std::string fCe = escStr(N());
+    const std::string fCm = std::to_string(packBytes(N()));
+    const std::string fCe = std::to_string(packBytes(N()));
 
     std::vector<std::array<int, 5>> opSlots((size_t)VOP_DECOY11 + 1);
     {
@@ -2442,7 +2511,7 @@ return @MC@(e0,{})(...)
         return std::string("");
     };
 
-    std::string tblB85, nmB85, kdefLit, poolLit, efcLit, efdLit;
+    std::string tblB85, nmB85, kdefLit, efcLit, efdLit;
     std::string jsLit = "{[" + std::to_string(b.opId[VOP_JMP]) + "]=1," +
                         "[" + std::to_string(b.opId[VOP_JIFF]) + "]=1," +
                         "[" + std::to_string(b.opId[VOP_JIFT]) + "]=1," +
@@ -2533,17 +2602,6 @@ return @MC@(e0,{})(...)
                   saltStr(b.buildSeed) + "," + saltStr(k4v) + "," + saltStr(k5v) + "}";
         efcLit = std::to_string(efc);
         efdLit = std::to_string(efd);
-    }
-    {
-        bool firstc = true;
-        for (int c = 32; c <= 126; ++c) {
-            if (c == 34 || c == 92) continue;
-            char buf2[8];
-            std::snprintf(buf2, sizeof(buf2), "\\%03u", (unsigned)c);
-            if (!firstc) poolLit += ",";
-            firstc = false;
-            poolLit += std::string("\"") + buf2 + "\"";
-        }
     }
 
     const std::string kSt = N(), kKvmr = N(), kKx = N(), kKsec = N(),
@@ -2901,10 +2959,10 @@ return @MC@(e0,{})(...)
             case VOP_TSETK: case VOP_TGET2: case VOP_KARITH: case VOP_MVSETK:
             case VOP_STATEJMP:
             case VOP_RSUBK: case VOP_RDIVK: case VOP_RPOWK:
-            case VOP_ADDI: case VOP_SUBI: case VOP_MULI:
+            case VOP_ADDI: case VOP_SUBI: case VOP_MULI: case VOP_DIVI:
             case VOP_IFLTK: case VOP_IFLEK: case VOP_IFGTK: case VOP_IFGEK:
             case VOP_IFKLT: case VOP_IFKLE: case VOP_IFKGT: case VOP_IFKGE:
-            case VOP_CALL1: case VOP_CALL2: case VOP_CALL3:
+            case VOP_CALL1: case VOP_CALL2: case VOP_CALL3: case VOP_CALL4:
             case VOP_RET0: case VOP_RET1:
             case VOP_GETTK: case VOP_GETTRK: case VOP_SETTRK:
             case VOP_NEWTAB_LIST:
@@ -2912,6 +2970,7 @@ return @MC@(e0,{})(...)
             case VOP_CONCAT2: case VOP_CONCAT3: case VOP_CONCATK:
             case VOP_GETT_I: case VOP_SETT_I:
             case VOP_FORPREP1: case VOP_FORLOOP1:
+            case VOP_GKFT: case VOP_NGKF:
                 return true;
             default:
                 return false;
@@ -2947,6 +3006,59 @@ return @MC@(e0,{})(...)
         s = rep1(s, "\x01""K\x01", "ins[" + std::to_string(sl[4]) + "]");
         return s;
     };
+    std::unordered_map<int, std::vector<int>> csSlots;
+    auto constStrip = [&](std::string s, int canon) {
+        if (canon >= VOP_DECOY0 && canon <= VOP_DECOY11) return s;
+        static const char* phs[5] = {"\x01""A\x01", "\x01""B\x01", "\x01""C\x01", "\x01""S\x01", "\x01""K\x01"};
+        std::string out;
+        out.reserve(s.size() + 16);
+        const std::string ksCall = vKs + "(P,ins[";
+        const std::string pkCall = "P.k[ins[";
+        size_t i = 0;
+        while (i < s.size()) {
+            bool matched = false;
+            for (int pass = 0; pass < 2 && !matched; ++pass) {
+                const std::string& pat = pass == 0 ? ksCall : pkCall;
+                if (pat.size() > 0 && i + pat.size() <= s.size() && s.compare(i, pat.size(), pat) == 0) {
+                    size_t j = i + pat.size();
+                    std::string num;
+                    while (j < s.size() && s[j] >= '0' && s[j] <= '9') { num += s[j]; ++j; }
+                    if (pass == 0 && !num.empty() && j < s.size() && s[j] == ')') {
+                        int nn = std::atoi(num.c_str());
+                        if (nn >= 2 && nn <= 6) {
+                            out += phs[nn - 2];
+                            csSlots[canon].push_back(opSlots[(size_t)canon][(size_t)(nn - 2)]);
+                            i = j + 1;
+                            matched = true;
+                        }
+                    } else if (pass == 1 && !num.empty() && j + 1 < s.size() && s[j] == ']' && s[j + 1] == ']') {
+                        int nn = std::atoi(num.c_str());
+                        if (nn >= 2 && nn <= 6) {
+                            out += phs[nn - 2];
+                            csSlots[canon].push_back(opSlots[(size_t)canon][(size_t)(nn - 2)]);
+                            i = j + 2;
+                            matched = true;
+                        }
+                    }
+                }
+            }
+            if (!matched) { out += s[i]; ++i; }
+        }
+        return out;
+    };
+    auto hotFr = [&](std::string s) {
+        s = rep1(s, "fr.P.fl[", "P[" + fFl + "][");
+        s = rep1(s, "fr.halt", "halt");
+        s = rep1(s, "fr.jc", "jc");
+        s = rep1(s, "fr.vo", "vo");
+        s = rep1(s, "fr.va", "va");
+        s = rep1(s, "fr.uv", "uv");
+        s = rep1(s, "fr.st", "st");
+        s = rep1(s, "fr.P", "P");
+        s = rep1(s, "fr.r", "r");
+        s = rep1(s, "fr.m", "m");
+        return s;
+    };
     auto mkInto = [&](std::vector<HDef>& sink, int canon, bool withP, bool isHalt,
                       const std::string& body) {
         int opid = b.opId[canon];
@@ -2966,7 +3078,7 @@ return @MC@(e0,{})(...)
 
         c += body;
         c += isHalt ? " return -1 end" : " return pc end";
-        c = repNames(repSlots(c, opSlots[(size_t)canon]));
+        c = repNames(repSlots(constStrip(c, canon), opSlots[(size_t)canon]));
         sink.push_back({opid, c});
     };
     auto mk = [&](int canon, bool withP, bool isHalt, const std::string& body) {
@@ -2979,9 +3091,12 @@ return @MC@(e0,{})(...)
     const std::string RB = "r[m[" + PBb + "]]";
     const std::string RC = "r[m[" + PCc + "]]";
     const std::string KI = vKs + "(P,ins[6])";
-    const std::string JRinline = "local j9 if fr.jc then j9=fr.jc[pc-1] end if j9==nil then j9=" + vJr + "(fr,pc,ins[7]) end pc=pc+j9";
+    const std::string JRinline = "local j9 if fr.jc then j9=fr.jc[pc-1] end if j9==nil then local j10,jc9=" + vJr + "(fr.P,fr.jc,pc,ins[7]) fr.jc=jc9 j9=j10 end pc=pc+j9";
+    const std::string JRinlineHot = "local j9 if jc then j9=jc[pc-1] end if j9==nil then j9,jc=" + vJr + "(P,jc,pc,ins[7]) end pc=pc+j9";
 
     const std::string tmpN = N();
+    const std::string tmpN2 = N();
+    const std::string tmpN3 = N();
     auto pickForm = [&](const std::vector<std::string>& forms) {
         return forms[(size_t)rng.range(forms.size())];
     };
@@ -2995,8 +3110,8 @@ return @MC@(e0,{})(...)
 
     mk(VOP_GETGLOBAL, true, false,
        "do local g8=fr.st.gm if g8 then local w8=g8[" + KI + "] if w8~=nil then " + RA +
-           "=w8[1] else " + RA + "=" + vGnv + "(" + KI + ",fr) end else " + RA +
-           "=" + vGnv + "(" + KI + ",fr) end end");
+           "=w8[1] else " + RA + "=" + vGnv + "(" + KI + ",fr.st) end else " + RA +
+           "=" + vGnv + "(" + KI + ",fr.st) end end");
     mk(VOP_SETGLOBAL, true, false,
 
        b.sandboxGlobals
@@ -3062,24 +3177,44 @@ return @MC@(e0,{})(...)
     mk(VOP_JIFF, false, false, "if not " + RA + " then " + JRinline + " end");
     mk(VOP_JIFT, false, false, "if " + RA + " then " + JRinline + " end");
     mk(VOP_CALL, false, false,
-       "local f=" + RA + " local rt "
-       "if ins[3]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+       "local f=" + RA + " local rt local ag=ins[3] "
+       "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
            "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
-           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]-1),1,ins[3]-1))) end "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "elseif ag==5 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]],r[m[ins[2]+4]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+           "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_CALLM, false, false,
        "local f=" + RA + " local m0=r[m[ins[2]+ins[3]+1]][" + vMk +
-           "] local ar=" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]) local w=ins[3] "
+           "] local rt "
+           "if ins[3]==0 then rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
+           "elseif ins[3]==1 then rt=" + vPk + "(f(r[m[ins[2]+1]]," + vUpk + "(m0,1,m0.n))) "
+           "elseif ins[3]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]]," + vUpk + "(m0,1,m0.n))) "
+           "else local ar=" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]) local w=ins[3] "
            "for i=1,m0.n do w=w+1 ar[w]=m0[i] end "
-           "local rt=" + vPk + "(f(" + vUpk + "(ar,1,w))) "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "rt=" + vPk + "(f(" + vUpk + "(ar,1,w))) end " +
+           "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_TAILCALL, false, true,
        "local f=" + RA + " fr.halt={t=1,f=f,a=" + vCra +
            "(r,m,ins[2]+1,ins[2]+ins[3]-1),n=ins[3]-1}");
     mk(VOP_RET, false, true,
        "if ins[3]==0 then fr.halt=" + RA + "[" + vMk + "] "
+       "elseif ins[3]==1 then fr.halt={n=0} "
+       "elseif ins[3]==2 then fr.halt={n=1,r[m[ins[2]]]} "
+       "elseif ins[3]==3 then fr.halt={n=2,r[m[ins[2]]],r[m[ins[2]+1]]} "
        "else local t=" + vCra + "(r,m,ins[2],ins[2]+ins[3]-2) t.n=ins[3]-1 fr.halt=t end");
     mk(VOP_RETM, false, true,
        "local t={} local w=0 for i=1,ins[3] do w=w+1 t[w]=r[m[ins[2]+i-1]] end "
@@ -3093,16 +3228,18 @@ return @MC@(e0,{})(...)
        "local m0=" + RA + "[" + vMk +
            "] for i=1,ins[3] do r[m[ins[2]+i-1]]=m0[i] end");
     mk(VOP_CLOSURE, true, false,
+       "local cp=" + vPl + "(P.kids[ins[6]],P.st) local nu9=#cp.uv "
+       "if nu9==0 then " + RA + "=" + vMc + "(cp," + vUv0 + ") else "
        "local vo=fr.vo if not vo then vo={} fr.vo=vo end "
-       "local cp=" + vPl + "(P.kids[ins[6]],P.st) local cells={} "
-       "for i=1,#cp.uv do local ds=cp.uv[i] "
+       "local cells={} "
+       "for i=1,nu9 do local ds=cp.uv[i] "
        "if ds[1]==0 then local rg=ds[2] local c0=vo[rg] "
        "if not c0 then c0={v=r[m[rg]],r=r,m=m,idx=rg} vo[rg]=c0 end "
        "cells[i]=c0 else cells[i]=fr.uv[ds[2]] end end " + RA +
-           "=" + vMc + "(cp,cells)");
-    mk(VOP_CLOSE, false, false, vCl + "(fr,ins[2])");
+           "=" + vMc + "(cp,cells) end");
+    mk(VOP_CLOSE, false, false, vCl + "(fr.vo,fr.r,fr.m,ins[2])");
     mk(VOP_FORPREP, false, false,
-       std::string("if r[m[ins[2]+2]]==0 then " + vErr + "(" + escStr("for step is zero") +
+       std::string("if r[m[ins[2]+2]]==0 then " + vErr + "(" + d1chain("for step is zero") +
                    ") end ") +
            RA + "=" + RA + "-r[m[ins[2]+2]] " + JRinline);
     mk(VOP_FORLOOP, false, false,
@@ -3112,43 +3249,72 @@ return @MC@(e0,{})(...)
        "elseif st<0 then if " + RA + ">=r[m[ins[2]+1]] then r[m[ins[2]+3]]=" +
        RA + " " + JRinline + " end end");
     mk(VOP_TFOR, false, false,
-       "local f=" + RA + " local rs=" + vPk +
+       std::string("local f=" + RA +
+           " if type(f)~=" + vTfn + " then "
+           "if type(f)==" + vTtb + " then local mt=" + vGmt +
+           "(f) local it=mt and rawget(mt," + d1chain("__iter") + ") "
+           "if type(it)==" + vTfn + " then local t0=" + vPk +
+           "(it(f)) r[m[ins[2]]]=t0[1] r[m[ins[2]+1]]=t0[2] r[m[ins[2]+2]]=t0[3] "
+           "else r[m[ins[2]]]=" + vNxt + " r[m[ins[2]+1]]=f end end end "
+           "f=r[m[ins[2]]] local rs=" + vPk +
            "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
            "for i=1,ins[4] do r[m[ins[2]+2+i]]=rs[i] end "
-           "if r[m[ins[2]+3]]~=nil then r[m[ins[2]+2]]=r[m[ins[2]+3]] else " + JRinline + " end");
+           "if r[m[ins[2]+3]]~=nil then r[m[ins[2]+2]]=r[m[ins[2]+3]] else " + JRinline + " end"));
     mk(VOP_DISPATCH, false, false, "pc=fr.P.fl[" + RA + "]");
     mk(VOP_GETGF, true, false,
 
-       RA + "=" + vGnv + "(" + KI + ",fr)[" + vKs + "(P,ins[3])]");
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])]");
     mk(VOP_SCALL, true, false,
        "r[m[ins[2]+1]]=" + RB + " " + RA + "=" + RB + "[" + KI +
        "] local f=" + RA + " local rt "
-       "if ins[5]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) else rt=" + vPk +
-       "(f(r[m[ins[2]+1]]," + vUpk + "(" + vCra + "(r,m,ins[2]+2,ins[2]+ins[5]-1),1,ins[5]-2))) end "
-       "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "if ins[5]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+       "elseif ins[5]==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+       "elseif ins[5]==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+       "else rt=" + vPk + "(f(r[m[ins[2]+1]]," + vUpk + "(" + vCra + "(r,m,ins[2]+2,ins[2]+ins[5]-1),1,ins[5]-2))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_RETK, true, true, "fr.halt={n=1," + KI + "}");
     mk(VOP_MCALL, true, false,
-       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local f=" + RA + " local rt "
-       "if ins[5]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local f=" + RA + " local rt local ag=ins[5] "
+       "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
            "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
-           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[5]-1),1,ins[5]-1))) end "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+           "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_GCALL, true, false,
-       RA + "=" + vGnv + "(" + KI + ",fr)[" + vKs + "(P,ins[3])] local f=" + RA +
-           " local rt "
-           "if ins[5]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])] local f=" + RA +
+           " local rt local ag=ins[5] "
+           "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
            "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
-           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[5]-1),1,ins[5]-1))) end "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+           "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_MTAIL, true, true,
        "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local ar=" + vCra +
        "(r,m,ins[2]+1,ins[2]+ins[5]-1) "
        "fr.halt={t=1,f=r[m[ins[2]]],a=ar,n=ins[5]-1}");
     mk(VOP_GTAIL, true, true,
-       RA + "=" + vGnv + "(" + KI + ",fr)[" + vKs + "(P,ins[3])] local ar=" + vCra +
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])] local ar=" + vCra +
        "(r,m,ins[2]+1,ins[2]+ins[5]-1) "
        "fr.halt={t=1,f=" + RA + ",a=ar,n=ins[5]-1}");
     mk(VOP_KRET, true, true,
@@ -3206,17 +3372,38 @@ return @MC@(e0,{})(...)
     mk(VOP_IFKGT, true, false, "if " + KI + ">" + RA + " then " + JRinline + " end");
     mk(VOP_IFKGE, true, false, "if " + KI + ">=" + RA + " then " + JRinline + " end");
     mk(VOP_CALL1, false, false,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_CALL2, false, false,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mk(VOP_CALL3, false, false,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mk(VOP_CALL4, false, false,
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]],r[m[ins[2]+4]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mk(VOP_DIVI, false, false, RA + "=" + RB + "/ins[5]");
+    mk(VOP_FDIV, false, false,
+       pickForm({RA + "=" + vFlr + "(" + RB + "/" + RC + ")",
+                 "do " + RA + "=" + vFlr + "(" + RB + "/" + RC + ") end",
+                 "local " + tmpN + "=" + vFlr + "(" + RB + "/" + RC + ") " + RA + "=" + tmpN}));
     mk(VOP_RET0, false, true, "fr.halt={n=0}");
     mk(VOP_RET1, false, true, "fr.halt={n=1," + RA + "}");
     mk(VOP_GETTK, true, false, RA + "=" + RB + "[" + KI + "][" + RC + "]");
@@ -3239,8 +3426,25 @@ return @MC@(e0,{})(...)
        RA + "=" + RA + "+1 if " + RA + "<=r[m[ins[2]+1]] then r[m[ins[2]+3]]=" +
        RA + " " + JRinline + " end");
     mk(VOP_STATEJMP, false, false, "pc=fr.P.fl[ins[5]]");
+    mk(VOP_GKFT, true, false, "if (" + RA + ")[" + KI + "] then " + JRinline + " end");
+    mk(VOP_NGKF, true, false, "if not (" + RA + ")[" + KI + "] then " + JRinline + " end");
+    mk(VOP_LENK, false, false,
+       pickForm({RA + "=#(" + RB + ")+ins[5]",
+                 "do " + RA + "=#(" + RB + ")+ins[5] end",
+                 "local " + tmpN + "=#(" + RB + ") " + RA + "=" + tmpN + "+ins[5]"}));
+    mk(VOP_MOVE3, false, false,
+       "do " + RA + "=" + RB + " r[m[ins[2]+1]]=r[m[ins[3]+1]] r[m[ins[2]+2]]=r[m[ins[3]+2]] end");
+    mk(VOP_GKFT, true, false, "if (" + RA + ")[" + KI + "] then " + JRinline + " end");
+    mk(VOP_NGKF, true, false, "if not (" + RA + ")[" + KI + "] then " + JRinline + " end");
+    mk(VOP_LENK, false, false,
+       pickForm({RA + "=#(" + RB + ")+ins[5]",
+                 "do " + RA + "=#(" + RB + ")+ins[5] end",
+                 "local " + tmpN + "=#(" + RB + ") " + RA + "=" + tmpN + "+ins[5]"}));
+    mk(VOP_MOVE3, false, false,
+       "do " + RA + "=" + RB + " r[m[ins[2]+1]]=r[m[ins[3]+1]] r[m[ins[2]+2]]=r[m[ins[3]+2]] end");
+    mk(VOP_NGKF, true, false, "if not (" + RA + ")[" + KI + "] then " + JRinline + " end");
     for (int d = VOP_DECOY0; d <= VOP_DECOY11; ++d) {
-        int sel = (int)rng.range(8);
+        int sel = (int)rng.range(15);
         std::string body;
         if (sel == 0) body = RA + "=" + RB;
         else if (sel == 1) body = RA + "=" + RC;
@@ -3252,7 +3456,7 @@ return @MC@(e0,{})(...)
         else if (sel == 7) body = RA + "=" + RC + " local qz=" + RB;
         else if (sel == 8) body = RA + "=" + RB + " " + RA + "=nil";
         else if (sel == 9) body = "do " + RA + "=" + RC + " end";
-        else if (sel == 10) body = RA + "=#" + RB;
+        else if (sel == 10) body = RA + "=(" + RB + ")";
         else if (sel == 11) body = "local qw=" + RC + " " + RA + "=qw";
         else if (sel == 12) body = RA + "=" + RB + "==nil";
         else if (sel == 13) body = "if " + RC + " then " + RA + "=" + RB + " else " + RA + "=nil end";
@@ -3262,10 +3466,31 @@ return @MC@(e0,{})(...)
     }
 
     struct HotDef { int opid; std::string body; };
+    auto chainWorthy = [&](int canon) {
+        if (canon < 0 || canon >= VOP_DECOY0) return false;
+        return canon < (int)b.opFreq.size() && b.opFreq[(size_t)canon] > 0;
+    };
+    const std::string KI6s = vKs + "(P,ins[6])";
+    const std::string KI3s = vKs + "(P,ins[3])";
+    const std::string kvH6 = N();
+    const std::string kvH3 = N();
+    auto inlineKs = [&](std::string c) {
+        if (c.find(KI6s) != std::string::npos) {
+            c = rep1(c, KI6s, kvH6);
+            c = "local " + kvH6 + "=P.k[ins[6]] if " + kvH6 + "==nil then local e8=P.kse[ins[6]] if e8 then " +
+                kvH6 + "=" + vGs + "(e8,P.st) P.k[ins[6]]=" + kvH6 + " end end " + c;
+        }
+        if (c.find(KI3s) != std::string::npos) {
+            c = rep1(c, KI3s, kvH3);
+            c = "local " + kvH3 + "=P.k[ins[3]] if " + kvH3 + "==nil then local e9=P.kse[ins[3]] if e9 then " +
+                kvH3 + "=" + vGs + "(e9,P.st) P.k[ins[3]]=" + kvH3 + " end end " + c;
+        }
+        return c;
+    };
     std::vector<HotDef> hotDefs;
     auto mkin = [&](int canon, const std::string& body, bool halt = false) {
-        if (!isHot(canon)) return;
-        std::string c = repNames(repSlots(body, opSlots[(size_t)canon]));
+        if (!chainWorthy(canon)) return;
+        std::string c = repNames(hotFr(repSlots(inlineKs(constStrip(body, canon)), opSlots[(size_t)canon])));
         if (std::getenv("EXF_MKDBG")) {
             static std::ofstream md("/tmp/mkdbg.txt", std::ios::trunc);
             md << "canon=" << canon << " opid=" << b.opId[canon] << "\nIN : " << body
@@ -3277,19 +3502,22 @@ return @MC@(e0,{})(...)
     mkin(VOP_MOVE, RA + "=" + RB);
     mkin(VOP_STATEJMP, "pc=fr.P.fl[ins[5]]");
     mkin(VOP_CALL1,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mkin(VOP_ADD, RA + "=" + RB + "+" + RC);
     mkin(VOP_DISPATCH, "pc=fr.P.fl[" + RA + "]");
-    mkin(VOP_IFLTK, "if " + RA + "<" + KI + " then " + JRinline + " end");
+    mkin(VOP_IFLTK, "if " + RA + "<" + KI + " then " + JRinlineHot + " end");
     mkin(VOP_RET1, "fr.halt={n=1," + RA + "}", true);
     mkin(VOP_GETT_K, RA + "=" + RB + "[" + KI + "]");
-    mkin(VOP_JMP, JRinline);
+    mkin(VOP_JMP, JRinlineHot);
     mkin(VOP_LOADINT, RA + "=ins[5]");
     mkin(VOP_GETT, RA + "=" + RB + "[" + RC + "]");
-    mkin(VOP_IFEK, "if " + RA + "==" + KI + " then " + JRinline + " end");
-    mkin(VOP_IFNK, "if " + RA + "~=" + KI + " then " + JRinline + " end");
+    mkin(VOP_IFEK, "if " + RA + "==" + KI + " then " + JRinlineHot + " end");
+    mkin(VOP_IFNK, "if " + RA + "~=" + KI + " then " + JRinlineHot + " end");
     mkin(VOP_GETUPVAL,
        "local c=fr.uv[ins[3]] local f=c.r if f then " + RA +
            "=f[c.m[c.idx]] else " + RA + "=c.v end");
@@ -3299,117 +3527,357 @@ return @MC@(e0,{})(...)
     mkin(VOP_SUBK, RA + "=" + RB + "-P.k[ins[6]]");
     mkin(VOP_MULK, RA + "=" + RB + "*P.k[ins[6]]");
     mkin(VOP_GETT_I, RA + "=" + RB + "[ins[5]]");
-    mkin(VOP_JIFF, "if not " + RA + " then " + JRinline + " end");
-    mkin(VOP_JIFT, "if " + RA + " then " + JRinline + " end");
+    mkin(VOP_JIFF, "if not " + RA + " then " + JRinlineHot + " end");
+    mkin(VOP_JIFT, "if " + RA + " then " + JRinlineHot + " end");
     mkin(VOP_CALL2,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mkin(VOP_RET0, "fr.halt={n=0}", true);
     mkin(VOP_NOT, RA + "=not " + RB);
     mkin(VOP_MUL, RA + "=" + RB + "*" + RC);
     mkin(VOP_SUB, RA + "=" + RB + "-" + RC);
     mkin(VOP_MOD, RA + "=" + RB + "%" + RC);
-    mkin(VOP_IFLT, "if " + RA + "<" + RB + " then " + JRinline + " end");
-    mkin(VOP_IFLE, "if " + RA + "<=" + RB + " then " + JRinline + " end");
-    mkin(VOP_IFGT, "if " + RA + ">" + RB + " then " + JRinline + " end");
-    mkin(VOP_IFGE, "if " + RA + ">=" + RB + " then " + JRinline + " end");
-    mkin(VOP_IFLEK, "if " + RA + "<=" + KI + " then " + JRinline + " end");
-    mkin(VOP_IFGTK, "if " + RA + ">" + KI + " then " + JRinline + " end");
-    mkin(VOP_IFGEK, "if " + RA + ">=" + KI + " then " + JRinline + " end");
+    mkin(VOP_IFLT, "if " + RA + "<" + RB + " then " + JRinlineHot + " end");
+    mkin(VOP_IFLE, "if " + RA + "<=" + RB + " then " + JRinlineHot + " end");
+    mkin(VOP_IFGT, "if " + RA + ">" + RB + " then " + JRinlineHot + " end");
+    mkin(VOP_IFGE, "if " + RA + ">=" + RB + " then " + JRinlineHot + " end");
+    mkin(VOP_IFLEK, "if " + RA + "<=" + KI + " then " + JRinlineHot + " end");
+    mkin(VOP_IFGTK, "if " + RA + ">" + KI + " then " + JRinlineHot + " end");
+    mkin(VOP_IFGEK, "if " + RA + ">=" + KI + " then " + JRinlineHot + " end");
     mkin(VOP_MCALL,
-       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local f=" + RA + " local rt "
-       "if ins[5]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local f=" + RA + " local rt local ag=ins[5] "
+       "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
            "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
-           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[5]-1),1,ins[5]-1))) end "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
     mkin(VOP_SCALL,
        "r[m[ins[2]+1]]=" + RB + " " + RA + "=" + RB + "[" + KI +
        "] local f=" + RA + " local rt "
-       "if ins[5]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) else rt=" + vPk +
-       "(f(r[m[ins[2]+1]]," + vUpk + "(" + vCra + "(r,m,ins[2]+2,ins[2]+ins[5]-1),1,ins[5]-2))) end "
-       "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
-    std::vector<HotDef> hotDefsB;
-    auto mkinB = [&](int canon, const std::string& body, bool halt = false) {
-        if (!isHot(canon)) return;
-        std::string c = repNames(repSlots(body, opSlots[(size_t)canon]));
-        if (halt) c += " pc=-1 break";
-        hotDefsB.push_back({b.opId[canon], c});
-    };
-    mkinB(VOP_MOVE, RA + "=" + RB);
-    mkinB(VOP_STATEJMP, "pc=fr.P.fl[ins[5]]");
-    mkinB(VOP_CALL1,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]])) "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
-    mkinB(VOP_ADD, RA + "=" + RB + "+" + RC);
-    mkinB(VOP_DISPATCH, "pc=fr.P.fl[" + RA + "]");
-    mkinB(VOP_IFLTK, "if " + RA + "<" + KI + " then " + JRinline + " end");
-    mkinB(VOP_RET1, "fr.halt={n=1," + RA + "}", true);
-    mkinB(VOP_GETT_K, RA + "=(" + RB + ")[" + KI + "]");
-    mkinB(VOP_JMP, JRinline);
-    mkinB(VOP_LOADINT, RA + "=ins[5]");
-    mkinB(VOP_GETT, RA + "=" + RB + "[" + RC + "]");
-    mkinB(VOP_IFEK, "if " + RA + "==" + KI + " then " + JRinline + " end");
-    mkinB(VOP_IFNK, "if " + RA + "~=" + KI + " then " + JRinline + " end");
-    mkinB(VOP_GETUPVAL,
-       "local c=fr.uv[ins[3]] local f=c.r if not f then " + RA + "=c.v else " +
-           RA + "=f[c.m[c.idx]] end");
-    mkinB(VOP_ADDI, "local " + tmpN + "=ins[5] " + RA + "=" + RB + "+" + tmpN);
-    mkinB(VOP_SUBI, RA + "=" + RB + "-ins[5]");
-    mkinB(VOP_ADDK, RA + "=" + RB + "+P.k[ins[6]]");
-    mkinB(VOP_SUBK, RA + "=" + RB + "-P.k[ins[6]]");
-    mkinB(VOP_MULK, RA + "=" + RB + "*P.k[ins[6]]");
-    mkinB(VOP_GETT_I, RA + "=(" + RB + ")[ins[5]]");
-    mkinB(VOP_JIFF, "if not " + RA + " then " + JRinline + " end");
-    mkinB(VOP_JIFT, "if " + RA + " then " + JRinline + " end");
-    mkinB(VOP_CALL2,
-       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
-       "if ins[3]~=0 then for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=rt[i] end end "
-       "if ins[3]==0 then " + RA + "={[" + vMk + "]=rt} end");
-    mkinB(VOP_RET0, "fr.halt={n=0}", true);
-    mkinB(VOP_NOT, RA + "=(not " + RB + ")");
-    mkinB(VOP_MUL, RA + "=" + RB + "*" + RC);
-    mkinB(VOP_SUB, RA + "=" + RB + "-" + RC);
-    mkinB(VOP_MOD, RA + "=" + RB + "%(" + RC + ")");
-    mkinB(VOP_IFLT, "if " + RB + ">" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFLE, "if " + RB + ">=" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFGT, "if " + RB + "<" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFGE, "if " + RB + "<=" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFLEK, "if " + KI + ">=" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFGTK, "if " + KI + "<" + RA + " then " + JRinline + " end");
-    mkinB(VOP_IFGEK, "if " + KI + "<=" + RA + " then " + JRinline + " end");
-    mkinB(VOP_MCALL,
-       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local f=" + RA + " local rt "
-       "if ins[5]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+       "if ins[5]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+       "elseif ins[5]==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+       "elseif ins[5]==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+       "else rt=" + vPk + "(f(r[m[ins[2]+1]]," + vUpk + "(" + vCra + "(r,m,ins[2]+2,ins[2]+ins[5]-1),1,ins[5]-2))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_CALL3,
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_CALL4,
+       "local f=" + RA + " local rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]],r[m[ins[2]+4]])) local wg=ins[3] "
+       "if wg==0 then " + RA + "={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_MULI, RA + "=" + RB + "*ins[5]");
+    mkin(VOP_DIVI, RA + "=" + RB + "/ins[5]");
+    mkin(VOP_GKFT, "if (" + RA + ")[" + KI + "] then " + JRinlineHot + " end");
+    mkin(VOP_NGKF, "if not (" + RA + ")[" + KI + "] then " + JRinlineHot + " end");
+    mkin(VOP_GKFT, "if (" + RA + ")[" + KI + "] then " + JRinlineHot + " end");
+    mkin(VOP_NGKF, "if not (" + RA + ")[" + KI + "] then " + JRinlineHot + " end");
+    mkin(VOP_LOADNIL, pickForm({RA + "=nil", "do " + RA + "=nil end"}));
+    mkin(VOP_LOADTRUE, pickForm({RA + "=true", "do " + RA + "=true end"}));
+    mkin(VOP_LOADFALSE, pickForm({RA + "=false", "do " + RA + "=false end"}));
+    mkin(VOP_LOADK, RA + "=" + KI);
+    mkin(VOP_GETGLOBAL,
+       "do local g8=fr.st.gm if g8 then local w8=g8[" + KI + "] if w8~=nil then " + RA +
+           "=w8[1] else " + RA + "=" + vGnv + "(" + KI + ",fr.st) end else " + RA +
+           "=" + vGnv + "(" + KI + ",fr.st) end end");
+    mkin(VOP_SETGLOBAL,
+       b.sandboxGlobals
+           ? "do local g9=fr.st if not g9.gm then g9.gm={} end g9.gm[" + KI + "]={" + RA + "} end"
+           : "do local g9=fr.st if not g9.gm then g9.gm={} end g9.gm[" + KI + "]={" + RA +
+                 "} " + vEnv + "[" + KI + "]=" + RA + " end");
+    mkin(VOP_SETUPVAL,
+       "local c=fr.uv[ins[3]] if c.r then c.r[c.m[c.idx]]=" + RA +
+           " else c.v=" + RA + " end");
+    mkin(VOP_SETT, pickForm({RB + "[" + RC + "]=" + RA,
+        "do " + RB + "[" + RC + "]=" + RA + " end"}));
+    mkin(VOP_SETT_K, RB + "[" + KI + "]=" + RA);
+    mkin(VOP_NEWTABLE, RA + "={}");
+    mkin(VOP_SETLIST,
+       "local t=" + RA + " local off=(ins[4]-1)*24 "
+       "if ins[3]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+           "] local p9=ins[4] if p9>0 then p9=p9-1 else p9=#t end for i=1,m0.n do t[p9+i]=m0[i] end "
+           "else for i=1,ins[3]-1 do t[off+i]=r[m[ins[2]+i]] end end");
+    mkin(VOP_SELF, "r[m[ins[2]+1]]=" + RB + " " + RA + "=" + RB + "[" + KI + "]");
+    mkin(VOP_CONCAT,
+       "local x=" + RB + " for i=ins[3]+1,ins[4] do x=x..r[m[i]] end " + RA +
+           "=x");
+    mkin(VOP_DIV, pickForm({RA + "=" + RB + "/" + RC, RA + "=" + RB + "/(" + RC + ")"}));
+    mkin(VOP_POW, pickForm({RA + "=" + RB + "^" + RC, RA + "=" + RB + "^(" + RC + ")"}));
+    mkin(VOP_DIVK, pickForm({RA + "=" + RB + "/P.k[ins[6]]", RA + "=" + RB + "/(P.k[ins[6]])"}));
+    mkin(VOP_MODK, pickForm({RA + "=" + RB + "%P.k[ins[6]]", RA + "=" + RB + "%(P.k[ins[6]])"}));
+    mkin(VOP_POWK, pickForm({RA + "=" + RB + "^P.k[ins[6]]", RA + "=" + RB + "^(P.k[ins[6]])"}));
+    mkin(VOP_UNM, pickForm({RA + "=-" + RB, "do " + RA + "=-" + RB + " end"}));
+    mkin(VOP_LEN, pickForm({RA + "=#" + RB,
+        "local " + tmpN + "=" + RB + " " + RA + "=#" + tmpN}));
+    mkin(VOP_LENK,
+       pickForm({RA + "=#(" + RB + ")+ins[5]",
+                 "do " + RA + "=#(" + RB + ")+ins[5] end",
+                 "local " + tmpN + "=#(" + RB + ") " + RA + "=" + tmpN + "+ins[5]"}));
+    mkin(VOP_IFEQ, pickForm({"if " + RA + "==" + RB + " then " + JRinlineHot + " end",
+        "if (" + RA + "==" + RB + ") then " + JRinlineHot + " end"}));
+    mkin(VOP_IFNE, pickForm({"if " + RA + "~=" + RB + " then " + JRinlineHot + " end",
+        "if (" + RA + "~=" + RB + ") then " + JRinlineHot + " end"}));
+    mkin(VOP_FLEQ, pickForm({"if #" + RA + "==" + RB + " then " + JRinlineHot + " end", "if " + RB + "==#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_FLNE, pickForm({"if #" + RA + "~=" + RB + " then " + JRinlineHot + " end", "if " + RB + "~=#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_FLLT, pickForm({"if #" + RA + "<" + RB + " then " + JRinlineHot + " end", "if " + RB + ">#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_FLLE, pickForm({"if #" + RA + "<=" + RB + " then " + JRinlineHot + " end", "if " + RB + ">=#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_FLGT, pickForm({"if #" + RA + ">" + RB + " then " + JRinlineHot + " end", "if " + RB + "<#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_FLGE, pickForm({"if #" + RA + ">=" + RB + " then " + JRinlineHot + " end", "if " + RB + "<=#" + RA + " then " + JRinlineHot + " end"}));
+    mkin(VOP_CALL,
+       "local f=" + RA + " local rt local ag=ins[3] "
+       "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
            "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
-           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[5]-1),1,ins[5]-1))) end "
-           "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-           "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
-    mkinB(VOP_SCALL,
-       "r[m[ins[2]+1]]=" + RB + " " + RA + "=" + RB + "[" + KI +
-       "] local f=" + RA + " local rt "
-       "if ins[5]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) else rt=" + vPk +
-       "(f(r[m[ins[2]+1]]," + vUpk + "(" + vCra + "(r,m,ins[2]+2,ins[2]+ins[5]-1),1,ins[5]-2))) end "
-       "if ins[4]==0 then " + RA + "={[" + vMk + "]=rt} "
-       "else for i=1,ins[4]-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "elseif ag==5 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]],r[m[ins[2]+4]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_CALLM,
+       "local f=" + RA + " local m0=r[m[ins[2]+ins[3]+1]][" + vMk +
+           "] local rt "
+           "if ins[3]==0 then rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
+           "elseif ins[3]==1 then rt=" + vPk + "(f(r[m[ins[2]+1]]," + vUpk + "(m0,1,m0.n))) "
+           "elseif ins[3]==2 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]]," + vUpk + "(m0,1,m0.n))) "
+           "else local ar=" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]) local w=ins[3] "
+           "for i=1,m0.n do w=w+1 ar[w]=m0[i] end "
+           "rt=" + vPk + "(f(" + vUpk + "(ar,1,w))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_TAILCALL,
+       "local f=" + RA + " fr.halt={t=1,f=f,a=" + vCra +
+           "(r,m,ins[2]+1,ins[2]+ins[3]-1),n=ins[3]-1}", true);
+    mkin(VOP_RET,
+       "if ins[3]==0 then fr.halt=" + RA + "[" + vMk + "] "
+       "elseif ins[3]==1 then fr.halt={n=0} "
+       "elseif ins[3]==2 then fr.halt={n=1,r[m[ins[2]]]} "
+       "elseif ins[3]==3 then fr.halt={n=2,r[m[ins[2]]],r[m[ins[2]+1]]} "
+       "else local t=" + vCra + "(r,m,ins[2],ins[2]+ins[3]-2) t.n=ins[3]-1 fr.halt=t end", true);
+    mkin(VOP_RETM,
+       "local t={} local w=0 for i=1,ins[3] do w=w+1 t[w]=r[m[ins[2]+i-1]] end "
+       "local m0=r[m[ins[2]+ins[3]]][" + vMk + "] "
+       "for i=1,m0.n do w=w+1 t[w]=m0[i] end t.n=w fr.halt=t", true);
+    mkin(VOP_VARARG,
+       "if ins[3]==0 then " + RA + "={[" + vMk + "]=fr.va} else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=fr.va[i] end end");
+    mkin(VOP_VARARG1, pickForm({RA + "=fr.va[1]",
+        "local " + tmpN + "=fr.va " + RA + "=" + tmpN + "[1]"}));
+    mkin(VOP_SPILL,
+       "local m0=" + RA + "[" + vMk +
+           "] for i=1,ins[3] do r[m[ins[2]+i-1]]=m0[i] end");
+    mkin(VOP_CLOSURE,
+       "local cp=" + vPl + "(P.kids[ins[6]],P.st) local nu9=#cp.uv "
+       "if nu9==0 then " + RA + "=" + vMc + "(cp," + vUv0 + ") else "
+       "if not vo then vo={} end "
+       "local cells={} "
+       "for i=1,nu9 do local ds=cp.uv[i] "
+       "if ds[1]==0 then local rg=ds[2] local c0=vo[rg] "
+       "if not c0 then c0={v=r[m[rg]],r=r,m=m,idx=rg} vo[rg]=c0 end "
+       "cells[i]=c0 else cells[i]=uv[ds[2]] end end " + RA +
+           "=" + vMc + "(cp,cells) end");
+    mkin(VOP_CLOSE, vCl + "(vo,r,m,ins[2])");
+    mkin(VOP_FORPREP,
+       std::string("if r[m[ins[2]+2]]==0 then " + vErr + "(" + d1chain("for step is zero") +
+                   ") end ") +
+           RA + "=" + RA + "-r[m[ins[2]+2]] " + JRinline);
+    mkin(VOP_FORLOOP,
+       "local st=r[m[ins[2]+2]] " + RA + "=" + RA + "+st "
+       "if st>0 then if " + RA + "<=r[m[ins[2]+1]] then r[m[ins[2]+3]]=" + RA +
+       " " + JRinlineHot + " end "
+       "elseif st<0 then if " + RA + ">=r[m[ins[2]+1]] then r[m[ins[2]+3]]=" +
+       RA + " " + JRinlineHot + " end end");
+    mkin(VOP_TFOR,
+       std::string("local f=" + RA +
+           " if type(f)~=" + vTfn + " then "
+           "if type(f)==" + vTtb + " then local mt=" + vGmt +
+           "(f) local it=mt and rawget(mt," + d1chain("__iter") + ") "
+           "if type(it)==" + vTfn + " then local t0=" + vPk +
+           "(it(f)) r[m[ins[2]]]=t0[1] r[m[ins[2]+1]]=t0[2] r[m[ins[2]+2]]=t0[3] "
+           "else r[m[ins[2]]]=" + vNxt + " r[m[ins[2]+1]]=f end end end "
+           "f=r[m[ins[2]]] local rs=" + vPk +
+           "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "for i=1,ins[4] do r[m[ins[2]+2+i]]=rs[i] end "
+           "if r[m[ins[2]+3]]~=nil then r[m[ins[2]+2]]=r[m[ins[2]+3]] else " + JRinlineHot + " end"));
+    mkin(VOP_GETGF,
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])]");
+    mkin(VOP_RETK, "fr.halt={n=1," + KI + "}", true);
+    mkin(VOP_GCALL,
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])] local f=" + RA +
+           " local rt local ag=ins[5] "
+           "if ag==0 then local m0=r[m[ins[2]+1]][" + vMk +
+           "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
+           "elseif ag==1 then rt=" + vPk + "(f()) "
+           "elseif ag==2 then rt=" + vPk + "(f(r[m[ins[2]+1]])) "
+           "elseif ag==3 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]])) "
+           "elseif ag==4 then rt=" + vPk + "(f(r[m[ins[2]+1]],r[m[ins[2]+2]],r[m[ins[2]+3]])) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ag-1),1,ag-1))) end " +
+       "local wg=ins[4] "
+       "if wg==0 then r[m[ins[2]]]={[" + vMk + "]=rt} "
+       "elseif wg==2 then r[m[ins[2]]]=rt[1] "
+       "elseif wg==3 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] "
+       "elseif wg==4 then r[m[ins[2]]]=rt[1] r[m[ins[2]+1]]=rt[2] r[m[ins[2]+2]]=rt[3] "
+       "elseif wg>1 then for i=1,wg-1 do r[m[ins[2]+i-1]]=rt[i] end end");
+    mkin(VOP_MTAIL,
+       "r[m[ins[2]]]=r[m[ins[3]]][" + KI + "] local ar=" + vCra +
+       "(r,m,ins[2]+1,ins[2]+ins[5]-1) "
+       "fr.halt={t=1,f=r[m[ins[2]]],a=ar,n=ins[5]-1}", true);
+    mkin(VOP_GTAIL,
+       RA + "=" + vGnv + "(" + KI + ",fr.st)[" + vKs + "(P,ins[3])] local ar=" + vCra +
+       "(r,m,ins[2]+1,ins[2]+ins[5]-1) "
+       "fr.halt={t=1,f=" + RA + ",a=ar,n=ins[5]-1}", true);
+    mkin(VOP_KRET,
+       "fr.halt={n=1," + RB + "[" + KI + "]}", true);
+    mkin(VOP_CRET,
+       "local f=" + RA + " local rt "
+       "if ins[3]==0 then local m0=r[m[ins[2]+1]][" + vMk +
+           "] rt=" + vPk + "(f(" + vUpk + "(m0,1,m0.n))) "
+           "else rt=" + vPk + "(f(" + vUpk + "(" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]-1),1,ins[3]-1))) end "
+           "fr.halt=rt", true);
+    mkin(VOP_SCT,
+       "r[m[ins[2]+1]]=r[m[ins[3]]] " + RA + "=r[m[ins[3]]][" + KI +
+           "] local ar=" + vCra + "(r,m,ins[2]+1,ins[2]+ins[5]-1) "
+           "fr.halt={t=1,f=" + RA + ",a=ar,n=ins[5]-1}", true);
+    mkin(VOP_CRTM,
+       "local f=" + RA + " local m0=r[m[ins[2]+ins[3]+1]][" + vMk +
+           "] local ar=" + vCra + "(r,m,ins[2]+1,ins[2]+ins[3]) local w=ins[3] "
+           "for i=1,m0.n do w=w+1 ar[w]=m0[i] end "
+           "fr.halt=" + vPk + "(f(" + vUpk + "(ar,1,w)))", true);
+    mkin(VOP_TSETK,
+       "r[m[" + PA + "]][" + KI + "]=" + vKs + "(P,ins[3])");
+    mkin(VOP_TGET2,
+       "r[m[" + PA + "]]=r[m[" + PCc + "]][" + vKs + "(P,ins[3])] r[m[" + PA + "]+1]=r[m[" + PCc + "]][" + KI + "]");
+    mkin(VOP_TGETC,
+       "r[m[" + PA + "]]=r[m[" + PCc + "]][" + vKs + "(P,ins[3])][" + KI + "]");
+    mkin(VOP_TADDK,
+       std::string("local x=r[m[") + PCc + "]][" + vKs + "(P,ins[3])] local w5=" + KI +
+       " local s5=ins[5] " +
+       "if s5==1 then x=x+w5 elseif s5==2 then x=x-w5 elseif s5==3 then x=x*w5 "
+       "elseif s5==4 then x=x/w5 elseif s5==5 then x=x%w5 elseif s5==6 then x=x^w5 "
+       "elseif s5==7 then x=w5-x elseif s5==8 then x=w5/x else x=w5^x end "
+       "r[m[" + PA + "]]=x");
+    mkin(VOP_KARITH,
+       "local x=r[m[" + PCc + "]] local s5=ins[5]-1 local w5=" + vKs + "(P,ins[3]) local q1=s5-s5%6 "
+       "if q1==0 then x=x+w5 elseif q1==6 then x=x-w5 elseif q1==12 then x=x*w5 elseif q1==18 then x=x/w5 elseif q1==24 then x=x%w5 else x=x^w5 end "
+       "local m6=s5%6 "
+       "if m6==0 then x=x+" + KI + " elseif m6==1 then x=x-" + KI + " elseif m6==2 then x=x*" + KI + " elseif m6==3 then x=x/" + KI + " elseif m6==4 then x=x%" + KI + " else x=x^" + KI + " end "
+       "r[m[" + PA + "]]=x");
+    mkin(VOP_MVSETK,
+       "r[m[" + PA + "]][" + KI + "]=r[m[" + PBb + "]]");
+    mkin(VOP_RSUBK, RA + "=" + KI + "-" + RB);
+    mkin(VOP_RDIVK, RA + "=" + KI + "/" + RB);
+    mkin(VOP_RPOWK, RA + "=" + KI + "^" + RB);
+    mkin(VOP_IFKLT, "if " + KI + "<" + RA + " then " + JRinlineHot + " end");
+    mkin(VOP_IFKLE, "if " + KI + "<=" + RA + " then " + JRinlineHot + " end");
+    mkin(VOP_IFKGT, "if " + KI + ">" + RA + " then " + JRinlineHot + " end");
+    mkin(VOP_IFKGE, "if " + KI + ">=" + RA + " then " + JRinlineHot + " end");
+    mkin(VOP_GETTK, RA + "=" + RB + "[" + KI + "][" + RC + "]");
+    mkin(VOP_GETTRK, RA + "=" + RB + "[" + RC + "][" + KI + "]");
+    mkin(VOP_SETTRK, RB + "[" + RC + "]=" + KI);
+    mkin(VOP_NEWTAB_LIST,
+       "local t={} for i=1,ins[3] do t[i]=r[m[ins[2]+i]] end r[m[ins[2]]]=t");
+    mkin(VOP_LOAD2K,
+       RA + "=" + KI + " r[m[ins[2]+1]]=" + vKs + "(P,ins[3])");
+    mkin(VOP_MOVE2,
+       RA + "=" + RB + " r[m[ins[2]+1]]=r[m[ins[3]+1]]");
+    mkin(VOP_MOVE3,
+       "do " + RA + "=" + RB + " r[m[ins[2]+1]]=r[m[ins[3]+1]] r[m[ins[2]+2]]=r[m[ins[3]+2]] end");
+    mkin(VOP_CONCAT2, RA + "=" + RB + ".." + RC);
+    mkin(VOP_CONCAT3,
+       RA + "=" + RB + "..r[m[ins[3]+1]]..r[m[ins[3]+2]]");
+    mkin(VOP_CONCATK, RA + "=" + RB + ".." + KI);
+    mkin(VOP_SETT_I, RB + "[ins[5]]=" + RA);
+    mkin(VOP_FORPREP1, RA + "=" + RA + "-1 " + JRinline);
+    mkin(VOP_FORLOOP1,
+       RA + "=" + RA + "+1 if " + RA + "<=r[m[ins[2]+1]] then r[m[ins[2]+3]]=" +
+       RA + " " + JRinlineHot + " end");
+    mkin(VOP_FDIV,
+       pickForm({RA + "=" + vFlr + "(" + RB + "/" + RC + ")",
+                 "do " + RA + "=" + vFlr + "(" + RB + "/" + RC + ") end",
+                 "local " + tmpN + "=" + vFlr + "(" + RB + "/" + RC + ") " + RA + "=" + tmpN}));
+    auto freqOfOpid = [&](int opid) -> int {
+        int cn = canonicalOf[(size_t)opid];
+        if (cn < 0 || cn >= (int)b.opFreq.size()) return 0;
+        return b.opFreq[(size_t)cn];
+    };
+    auto freqOrder = [&](std::vector<HotDef>& v) {
+        std::stable_sort(v.begin(), v.end(),
+            [&](const HotDef& a, const HotDef& c) {
+                return freqOfOpid(a.opid) > freqOfOpid(c.opid);
+            });
+    };
+    {
+        freqOrder(hotDefs);
+        const size_t kChainCap = 48;
+        if (hotDefs.size() > kChainCap) hotDefs.resize(kChainCap);
+    }
+    std::vector<HotDef> hotDefsB;
+    hotDefsB.reserve(hotDefs.size());
+    for (const HotDef& h : hotDefs) {
+        std::string bd = h.body;
+        const std::string jrs = JRinline + " end";
+        size_t jp = bd.rfind(" then " + jrs);
+        if (bd.size() > jrs.size() + 7 && bd.compare(0, 3, "if ") == 0 &&
+            jp != std::string::npos && jp + jrs.size() + 6 == bd.size() &&
+            bd.find(" then ", 3) == jp) {
+            std::string cond = bd.substr(3, jp - 3);
+            bd = "if not(" + cond + ") then else " + JRinline + " end";
+        } else {
+            bd = "do " + bd + " end";
+        }
+        hotDefsB.push_back({h.opid, bd});
+    }
     auto buildDisp = [&](const std::vector<HotDef>& hdefs, int dhvForce = -1) {
         std::string hd0;
-        int dhv = dhvForce >= 0 ? dhvForce : (int)rng.range(3);
+        int dhv = dhvForce >= 0 ? dhvForce : (int)rng.range(9);
         if (dhv == 0 || hdefs.empty()) {
+            std::vector<HotDef> ordered = hdefs;
+            freqOrder(ordered);
+            for (size_t x = 1; x < ordered.size(); ++x)
+                if (rng.chance(0.22)) std::swap(ordered[x - 1], ordered[x]);
             int cform = (int)rng.range(3);
-            for (size_t hi = 0; hi < hdefs.size(); ++hi) {
+            for (size_t hi = 0; hi < ordered.size(); ++hi) {
                 if (hi == 0) hd0 += "if ";
                 else hd0 += "elseif ";
-                if (cform == 0) hd0 += "t==" + std::to_string(hdefs[hi].opid);
-                else if (cform == 1) hd0 += std::to_string(hdefs[hi].opid) + "==t";
-                else hd0 += "(t==" + std::to_string(hdefs[hi].opid) + ")";
-                hd0 += " then " + hdefs[hi].body + "\n";
+                if (cform == 0) hd0 += "t==" + std::to_string(ordered[hi].opid);
+                else if (cform == 1) hd0 += std::to_string(ordered[hi].opid) + "==t";
+                else hd0 += "(t==" + std::to_string(ordered[hi].opid) + ")";
+                hd0 += " then " + ordered[hi].body + "\n";
             }
             if (hd0.empty()) hd0 = "if t==-1 then\n";
-            hd0 += "else pc=ins[8](fr,r,m,ins,pc) if pc==-1 then break end end";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
         } else if (dhv == 1) {
             int mn = hdefs[0].opid, mx = mn;
             for (const auto& h : hdefs) {
@@ -3422,22 +3890,30 @@ return @MC@(e0,{})(...)
                 slots[(size_t)(h.opid - mn)] = h.body;
                 used[(size_t)(h.opid - mn)] = true;
             }
+            std::vector<size_t> ord1;
+            for (size_t si2 = 0; si2 < slots.size(); ++si2)
+                if (used[si2]) ord1.push_back(si2);
+            std::stable_sort(ord1.begin(), ord1.end(),
+                [&](size_t a, size_t c) {
+                    return freqOfOpid(mn + (int)a) > freqOfOpid(mn + (int)c);
+                });
+            for (size_t x = 1; x < ord1.size(); ++x)
+                if (rng.chance(0.15)) std::swap(ord1[x - 1], ord1[x]);
             bool first = true;
-            for (size_t si2 = 0; si2 < slots.size(); ++si2) {
-                if (!used[si2]) continue;
+            for (size_t si2 : ord1) {
                 hd0 += first ? "if t9==" : "elseif t9==";
                 hd0 += std::to_string(si2) + " then " + slots[si2] + "\n";
                 first = false;
             }
-            hd0 += "else pc=ins[8](fr,r,m,ins,pc) if pc==-1 then break end end";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
             hd0 = "do local t9=t-" + std::to_string(mn) + " " + hd0 + " end";
-        } else {
+        } else if (dhv == 2) {
             std::vector<HotDef> hd = hdefs;
             std::sort(hd.begin(), hd.end(), [](const HotDef& a, const HotDef& c) { return a.opid < c.opid; });
             size_t gi2 = 0;
             bool outerFirst = true;
             while (gi2 < hd.size()) {
-                size_t take = 2 + (size_t)rng.range(3);
+                size_t take = 5 + (size_t)rng.range(4);
                 if (gi2 + take > hd.size()) take = hd.size() - gi2;
                 int lo = hd[gi2].opid, hi2 = hd[gi2 + take - 1].opid;
                 std::string blk;
@@ -3447,19 +3923,222 @@ return @MC@(e0,{})(...)
                     blk += std::to_string(hd[gi2 + z].opid) + " then " + hd[gi2 + z].body + "\n";
                     f2 = false;
                 }
-                blk += "else pc=ins[8](fr,r,m,ins,pc) if pc==-1 then break end end ";
+                blk += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end ";
                 hd0 += (outerFirst ? "if t>=" : "elseif t>=") + std::to_string(lo) +
                        " and t<=" + std::to_string(hi2) + " then " + blk;
                 outerFirst = false;
                 gi2 += take;
             }
-            hd0 += "else pc=ins[8](fr,r,m,ins,pc) if pc==-1 then break end end";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+        } else if (dhv == 3) {
+            std::vector<HotDef> hd = hdefs;
+            std::sort(hd.begin(), hd.end(), [](const HotDef& a, const HotDef& c) { return a.opid < c.opid; });
+            std::function<std::string(size_t, size_t)> rec2 =
+                [&](size_t lo, size_t hi) -> std::string {
+                const std::string fb = "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+                if (hi - lo == 1) {
+                    return "if t==" + std::to_string(hd[lo].opid) + " then " + hd[lo].body + "\n" + fb;
+                }
+                if (hi - lo == 2) {
+                    return "if t==" + std::to_string(hd[lo].opid) + " then " + hd[lo].body +
+                           "\nelseif t==" + std::to_string(hd[lo + 1].opid) + " then " + hd[lo + 1].body + "\n" + fb;
+                }
+                size_t mid = lo + (hi - lo) / 2;
+                return "if t<=" + std::to_string(hd[mid - 1].opid) + " then " + rec2(lo, mid) + " else " + rec2(mid, hi) + " end\n";
+            };
+            hd0 = rec2(0, hd.size());
+        } else if (dhv == 4) {
+            std::vector<HotDef> hd = hdefs;
+            freqOrder(hd);
+            for (size_t x = 1; x < hd.size(); ++x)
+                if (rng.chance(0.3)) std::swap(hd[x - 1], hd[x]);
+            int form4 = (int)rng.range(3);
+            bool first5 = true;
+            for (const HotDef& h : hd) {
+                hd0 += first5 ? "if " : "elseif ";
+                if (form4 == 0) hd0 += "t-" + std::to_string(h.opid) + "==0";
+                else if (form4 == 1) hd0 += std::to_string(h.opid) + "-t==0";
+                else hd0 += "t==" + std::to_string(h.opid);
+                hd0 += " then " + h.body + "\n";
+                first5 = false;
+            }
+            if (first5) hd0 = "if t==-1 then\n";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+        } else if (dhv == 5) {
+            const int nb = 5 + (int)rng.range(3);
+            std::vector<std::vector<HotDef>> bk((size_t)nb);
+            for (const HotDef& h : hdefs)
+                bk[(size_t)((h.opid % nb + nb) % nb)].push_back(h);
+            for (int bi0 = 0; bi0 < nb; ++bi0) {
+                freqOrder(bk[(size_t)bi0]);
+                for (size_t x = 1; x < bk[(size_t)bi0].size(); ++x)
+                    if (rng.chance(0.2)) std::swap(bk[(size_t)bi0][x - 1], bk[(size_t)bi0][x]);
+            }
+            bool firstB5 = true;
+            for (int bi5 = 0; bi5 < nb; ++bi5) {
+                if (bk[(size_t)bi5].empty()) continue;
+                hd0 += firstB5 ? "if t%" : "elseif t%";
+                hd0 += std::to_string(nb) + "==" + std::to_string(bi5) + " then ";
+                bool firstC5 = true;
+                for (const HotDef& h : bk[(size_t)bi5]) {
+                    hd0 += firstC5 ? "if t==" : "elseif t==";
+                    hd0 += std::to_string(h.opid) + " then " + h.body + "\n";
+                    firstC5 = false;
+                }
+                hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end ";
+                firstB5 = false;
+            }
+            if (firstB5) hd0 = "if t==-1 then\n";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+        } else if (dhv == 6) {
+            std::vector<HotDef> hd = hdefs;
+            std::sort(hd.begin(), hd.end(), [](const HotDef& a, const HotDef& c) { return a.opid < c.opid; });
+            int span = 9 + (int)rng.range(10);
+            size_t gi3 = 0;
+            bool firstR = true;
+            while (gi3 < hd.size()) {
+                size_t gj = gi3;
+                while (gj < hd.size() && hd[gj].opid < hd[gi3].opid + span) ++gj;
+                int lo = hd[gi3].opid, hi2 = hd[gj - 1].opid;
+                std::string blk;
+                bool f3 = true;
+                for (size_t z = gi3; z < gj; ++z) {
+                    blk += f3 ? "if t==" : "elseif t==";
+                    blk += std::to_string(hd[z].opid) + " then " + hd[z].body + "\n";
+                    f3 = false;
+                }
+                blk += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end ";
+                int form6 = (int)rng.range(3);
+                if (form6 == 0)
+                    hd0 += (firstR ? "if t>=" : "elseif t>=") + std::to_string(lo) +
+                           " and t<=" + std::to_string(hi2) + " then " + blk;
+                else if (form6 == 1)
+                    hd0 += (firstR ? "if " : "elseif ") + std::to_string(lo) +
+                           "<=t and t<=" + std::to_string(hi2) + " then " + blk;
+                else
+                    hd0 += (firstR ? "if t>=" : "elseif t>=") + std::to_string(lo) +
+                           " and t<" + std::to_string(hi2 + 1) + " then " + blk;
+                firstR = false;
+                gi3 = gj;
+            }
+            if (hd0.empty()) hd0 = "if t==-1 then\n";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+        } else if (dhv == 7) {
+            const int MOD7 = 16777216;
+            const int half7 = MOD7 / 2 - 1;
+            int A7 = (int)(1 + 2 * rng.range((std::uint64_t)half7));
+            int B7 = (int)rng.range((std::uint64_t)MOD7);
+            int nb7 = 4 + (int)rng.range(4);
+            std::vector<int> C7((size_t)nb7), D7((size_t)nb7);
+            for (int bi = 0; bi < nb7; ++bi) {
+                C7[(size_t)bi] = (int)(1 + 2 * rng.range((std::uint64_t)half7));
+                D7[(size_t)bi] = (int)rng.range((std::uint64_t)MOD7);
+            }
+            struct BkEnt7 { int t2; int real; std::string body; };
+            std::vector<std::vector<BkEnt7>> bk7((size_t)nb7);
+            for (const HotDef& h : hdefs) {
+                long long u1 = ((long long)h.opid * (long long)A7 + (long long)B7) % MOD7;
+                int bkt = (int)(u1 % nb7);
+                long long u2 = (u1 * (long long)C7[(size_t)bkt] + (long long)D7[(size_t)bkt]) % MOD7;
+                bk7[(size_t)bkt].push_back({(int)u2, h.opid, h.body});
+            }
+            hd0 = "do local u=(t*" + std::to_string(A7) + "+" + std::to_string(B7) + ")%" +
+                  std::to_string(MOD7) + " ";
+            bool f7 = true;
+            for (int bi = 0; bi < nb7; ++bi) {
+                if (bk7[(size_t)bi].empty()) continue;
+                hd0 += f7 ? "if u%" : "elseif u%";
+                hd0 += std::to_string(nb7) + "==" + std::to_string(bi) + " then ";
+                hd0 += "u=(u*" + std::to_string(C7[(size_t)bi]) + "+" + std::to_string(D7[(size_t)bi]) +
+                       ")%" + std::to_string(MOD7) + " ";
+                std::vector<BkEnt7> inner = bk7[(size_t)bi];
+                if (rng.chance(0.7)) {
+                    std::stable_sort(inner.begin(), inner.end(),
+                        [&](const BkEnt7& a, const BkEnt7& c) {
+                            return freqOfOpid(a.real) > freqOfOpid(c.real);
+                        });
+                    for (size_t x = 1; x < inner.size(); ++x)
+                        if (rng.chance(0.2)) std::swap(inner[x - 1], inner[x]);
+                }
+                bool f7i = true;
+                for (const BkEnt7& h : inner) {
+                    hd0 += f7i ? "if u==" : "elseif u==";
+                    hd0 += std::to_string(h.t2) + " then " + h.body + "\n";
+                    f7i = false;
+                }
+                hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end ";
+                f7 = false;
+            }
+            if (f7) hd0 = "if t==-1 then\n";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end end";
+        } else if (dhv == 8) {
+            std::vector<HotDef> hd = hdefs;
+            freqOrder(hd);
+            for (size_t x = 1; x < hd.size(); ++x)
+                if (rng.chance(0.25)) std::swap(hd[x - 1], hd[x]);
+            int A8 = (int)(1 + 2 * rng.range(498));
+            int B8 = (int)rng.range(1000000);
+            std::vector<long long> E8;
+            E8.reserve(hd.size());
+            for (const HotDef& h : hd)
+                E8.push_back((long long)h.opid * (long long)A8 + (long long)B8);
+            const std::string fl8 = N();
+            hd0 = "local " + fl8 + "=false local u=t*" + std::to_string(A8) + "+" +
+                  std::to_string(B8) + " ";
+            for (size_t k = 0; k < hd.size(); ++k) {
+                long long dl = E8[k] - (k ? E8[k - 1] : 0);
+                hd0 += "u=u";
+                if (dl >= 0) hd0 += "-" + std::to_string(dl);
+                else hd0 += "+" + std::to_string(-dl);
+                hd0 += " if u==0 then " + fl8 + "=true " + hd[k].body + "\n";
+                if (k + 1 < hd.size()) hd0 += "else ";
+            }
+            if (!hd.empty()) {
+                for (size_t k = 0; k + 1 < hd.size(); ++k) hd0 += " end";
+                hd0 += " end ";
+            }
+            hd0 += "if not " + fl8 + " then if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
+        } else {
+            std::vector<HotDef> hd = hdefs;
+            for (size_t x = hd.size() - 1; x > 0; --x) {
+                size_t j = (size_t)rng.range(x + 1);
+                std::swap(hd[x], hd[j]);
+            }
+            bool first5 = true;
+            for (const HotDef& h : hd) {
+                int form5 = (int)rng.range(3);
+                hd0 += first5 ? "if " : "elseif ";
+                if (form5 == 0) hd0 += "t-" + std::to_string(h.opid) + "==0";
+                else if (form5 == 1) hd0 += std::to_string(h.opid) + "-t==0";
+                else hd0 += "t==" + std::to_string(h.opid);
+                hd0 += " then " + h.body + "\n";
+                first5 = false;
+            }
+            if (first5) hd0 = "if t==-1 then\n";
+            hd0 += "else if fr==false then fr={P=P,st=st,uv=uv,r=r,m=m,va=va,vo=vo,jc=jc,halt=halt} end fr.va=va fr.vo=vo fr.jc=jc fr.halt=halt pc=ins[8](fr,r,m,ins,pc) va=fr.va vo=fr.vo jc=fr.jc halt=fr.halt if pc==-1 then break end end";
         }
         return hd0;
     };
-    int dhvSel = (int)rng.range(3);
-    int dhvB = (dhvSel + 1 + (int)rng.range(2)) % 3;
-    int dhvC = 3 - dhvSel - dhvB;
+    auto pickDhv = [&]() -> int {
+        static const int w[9] = {4, 4, 2, 4, 3, 1, 3, 1, 4};
+        int tot = 0;
+        for (int i = 0; i < 9; ++i) tot += w[i];
+        int r = (int)rng.range((std::uint64_t)tot);
+        for (int i = 0; i < 9; ++i) {
+            if (r < w[i]) return i;
+            r -= w[i];
+        }
+        return 0;
+    };
+    int dhvSel = pickDhv();
+    int dhvB = pickDhv();
+    while (dhvB == dhvSel) dhvB = (dhvB + 1) % 9;
+    int dhvC = 0;
+    while (dhvC == dhvSel || dhvC == dhvB) ++dhvC;
+    if (std::getenv("EXF_DHV")) {
+        int f = std::atoi(std::getenv("EXF_DHV"));
+        dhvSel = dhvB = dhvC = f;
+    }
     double m1 = tick2();
     if (std::getenv("EXF_HOTPRE")) {
         std::ofstream hp2("/tmp/hotpre.txt");
@@ -3509,88 +4188,18 @@ return @MC@(e0,{})(...)
             vdefs.push_back({opid, {base, tmp[0].code}});
         };
         addVariant(VOP_GETGLOBAL, true, false,
-           "local " + tmpN + "=" + vGnv + "(" + KI + ",fr) " + RA + "=" + tmpN);
+           "local " + tmpN + "=" + vGnv + "(" + KI + ",fr.st) " + RA + "=" + tmpN);
         addVariant(VOP_GETGLOBAL, true, false,
            "local " + tmpN + "=fr.st.gm local w8=" + tmpN + " and " + tmpN + "[" + KI +
-           "] or nil if w8~=nil then " + RA + "=w8[1] else " + RA + "=" + vGnv + "(" + KI + ",fr) end");
-        addVariant(VOP_SETGLOBAL, true, false,
-           "local " + tmpN + "=" + vSnv + "(" + KI + "," + RA + ",fr)");
-        addVariant(VOP_SETT, false, false,
-           "local " + tmpN + "=" + RA + " " + RB + "[" + RC + "]=" + tmpN);
-        addVariant(VOP_SETT_K, true, false,
-           "local " + tmpN + "=" + RA + " " + RB + "[" + KI + "]=" + tmpN);
-        addVariant(VOP_SETLIST, false, false,
-           "local t=" + RA + " local off=ins[4]*24-24 "
-           "if ins[3]==0 then local m0=r[m[ins[2]+1]][" + vMk +
-               "] local p9=ins[4] if p9>0 then p9=p9-1 else p9=#t end for i=1,m0.n do t[p9+i]=m0[i] end "
-               "else for i=1,ins[3]-1 do t[off+i]=r[m[ins[2]+i]] end end");
-        addVariant(VOP_CONCAT, false, false,
-           "local " + tmpN + "=" + RB + " for i=ins[3]+1,ins[4] do " + tmpN +
-               "=" + tmpN + "..r[m[i]] end " + RA + "=" + tmpN);
-        addVariant(VOP_UNM, false, false, RA + "=-(" + RB + ")");
-        addVariant(VOP_LEN, false, false, RA + "=#(" + RB + ")");
-        addVariant(VOP_VARARG, false, false,
-           "if ins[3]==0 then " + RA + "={[" + vMk + "]=fr.va} else for i=1,ins[3]-1 do r[m[ins[2]+i-1]]=fr.va[i] end end");
-        addVariant(VOP_VARARG1, false, false,
-           "local " + tmpN + "=fr.va " + RA + "=" + tmpN + "[1]");
-        addVariant(VOP_SPILL, false, false,
-           "local m0=" + RA + "[" + vMk +
-               "] for i=1,ins[3] do r[m[ins[2]+i-1]]=m0[i] end");
-        addVariant(VOP_SELF, true, false,
-           "r[m[ins[2]+1]]=" + RB + " local " + tmpN + "=" + RB + " " + RA +
-               "=" + tmpN + "[" + KI + "]");
-        addVariant(VOP_DIVK, true, false, RA + "=" + RB + "/(P.k[ins[6]])");
-        addVariant(VOP_POWK, true, false, RA + "=" + RB + "^(P.k[ins[6]])");
-        addVariant(VOP_GETGF, true, false,
-           "local " + tmpN + "=" + vGnv + "(" + KI + ",fr) " + RA + "=" + tmpN +
-               "[" + vKs + "(P,ins[3])]");
-        addVariant(VOP_SETUPVAL, false, false,
-           "local c=fr.uv[ins[3]] local " + tmpN + "=" + RA +
-               " if c.r then c.r[c.m[c.idx]]=" + tmpN +
-               " else c.v=" + tmpN + " end");
-        addVariant(VOP_CONCATK, true, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + ".." + KI);
-        addVariant(VOP_CLOSURE, true, false,
-           "local vo=fr.vo if not vo then vo={} fr.vo=vo end "
-           "local cp=" + vPl + "(P.kids[ins[6]],P.st) local cells={} local nu2=#cp.uv "
-           "for i=1,nu2 do local ds=cp.uv[i] "
-           "if ds[1]==0 then local rg=ds[2] local c0=vo[rg] "
-           "if not c0 then c0={v=r[m[rg]],r=r,m=m,idx=rg} vo[rg]=c0 end "
-           "cells[i]=c0 else cells[i]=fr.uv[ds[2]] end end " + RA +
-           "=" + vMc + "(cp,cells)");
-        addVariant(VOP_GETT, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + "[" + RC + "]");
-        addVariant(VOP_LEN, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=#" + tmpN);
-        addVariant(VOP_NOT, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=not " + tmpN);
-        addVariant(VOP_GETT_I, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + "[ins[5]]");
-        addVariant(VOP_GETT_K, true, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + "[" + KI + "]");
-        addVariant(VOP_ADDI, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + "+ins[5]");
-        addVariant(VOP_SETUPVAL, false, false,
-           "local c=fr.uv[ins[3]] local " + tmpN + "=" + RA +
-               " if c.r then c.r[c.m[c.idx]]=" + tmpN +
-               " else c.v=" + tmpN + " end");
-        addVariant(VOP_JIFF, false, false,
-           "local " + tmpN + "=not " + RA + " if " + tmpN + " then " + JRinline + " end");
-        addVariant(VOP_JIFT, false, false,
-           "local " + tmpN + "=" + RA + " if " + tmpN + " then " + JRinline + " end");
-        addVariant(VOP_MOVE, false, false,
-           "do local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + " end");
-        addVariant(VOP_CONCAT2, false, false,
-           "local " + tmpN + "=" + RB + " " + RA + "=" + tmpN + ".." + RC);
-        addVariant(VOP_SELF, true, false,
-           "local " + tmpN + "=" + RB + " r[m[ins[2]+1]]=" + tmpN + " " + RA + "=" + tmpN + "[" + KI + "]");
+           "] or nil if w8~=nil then " + RA + "=w8[1] else " + RA + "=" + vGnv + "(" + KI + ",fr.st) end");
+        
     }
 
     for (size_t x = defs.size() - 1; x > 0; --x) {
         size_t j = (size_t)rng.range(x + 1);
         std::swap(defs[x], defs[j]);
     }
-    int gcount = 4 + (int)rng.range(3);
+    int gcount = 6 + (int)rng.range(4);
     std::vector<std::vector<HDef>> groups(gcount);
     for (const HDef& h : defs) groups[rng.range(gcount)].push_back(h);
     std::vector<std::string> gNames;
@@ -3643,7 +4252,7 @@ return @MC@(e0,{})(...)
 
     {
         const std::string sd1 = N(), sd2 = N(), sd3 = N(), sd4 = N();
-        const int nsh = 8 + (int)rng.range(7);
+        const int nsh = 13 + (int)rng.range(8);
         std::string entries;
         for (int s2 = 0; s2 < nsh; ++s2) {
             const int sopid = 500 + (int)rng.range(210);
@@ -3651,7 +4260,7 @@ return @MC@(e0,{})(...)
             if (rng.chance(0.35)) {
                 c += trapGuard("ins[2]");
             }
-            int sform = (int)rng.range(20);
+            int sform = (int)rng.range(30);
             if (sform == 0)
                 c += "r[m[ins[2]]]=r[m[ins[3]]]+r[m[ins[4]]]";
             else if (sform == 1)
@@ -3690,8 +4299,28 @@ return @MC@(e0,{})(...)
                 c += "r[m[ins[2]]]=r[m[ins[3]]] and true or false";
             else if (sform == 18)
                 c += "r[m[ins[2]]]=" + vCat + "({r[m[ins[3]]],r[m[ins[3]]]})";
-            else
+            else if (sform == 19)
                 c += "r[m[ins[2]]]=(r[m[ins[3]]])";
+            else if (sform == 20)
+                c += "r[m[ins[2]]]={r[m[ins[3]]]}";
+            else if (sform == 21)
+                c += "local t2={ins[3],ins[4]} r[m[ins[2]]]=t2[1]";
+            else if (sform == 22)
+                c += "r[m[ins[2]]]=r[m[ins[3]]] and r[m[ins[3]]] or r[m[ins[4]]]";
+            else if (sform == 23)
+                c += "for i2=ins[3],ins[3] do r[m[ins[2]]]=r[m[i2]] end";
+            else if (sform == 24)
+                c += "r[m[ins[2]]]=r[m[ins[3]]] r[m[ins[3]]]=nil";
+            else if (sform == 25)
+                c += "if ins[5]==0 then r[m[ins[2]]]=r[m[ins[3]]] end";
+            else if (sform == 26)
+                c += "r[m[ins[2]]]=(r[m[ins[3]]]==r[m[ins[4]]])";
+            else if (sform == 27)
+                c += "local q6=r[m[ins[3]]] if q6==r[m[ins[4]]] then r[m[ins[2]]]=q6 end";
+            else if (sform == 28)
+                c += "do r[m[ins[2]]]=r[m[ins[3]]] r[m[ins[2]]]=r[m[ins[4]]] end";
+            else
+                c += "r[m[ins[2]]]=(nil~=r[m[ins[3]]])";
             if (rng.chance(0.25)) {
                 c += " " + trapGuard("ins[4]");
             }
@@ -3734,9 +4363,61 @@ return @MC@(e0,{})(...)
     };
     double v0 = tick2();
     V("VEK", std::to_string(b.veilK));
-    V("VNE", std::getenv("EXF_VDBG") ? "1" : "0");
-    V("DBGP", "\"\\112\\114\\105\\110\\116\"");
     V("WM", watermark);
+    {
+        std::string wm = watermark;
+        if (wm.size() > 64) wm.resize(64);
+        for (char& c : wm)
+            if (c < 0x20 || c > 0x7E) c = '?';
+        std::string wmEnc;
+        std::uint32_t wmSeal = 0, wmCmm = 0, wmP7 = 0;
+        std::uint32_t wmLG = 0, wmLC = 0;
+        if (!wm.empty()) {
+            Rng wr(seed ^ 0x574D4B45ULL);
+            wmCmm = (std::uint32_t)(wr.range(1000000) + 500000);
+            wmP7 = (std::uint32_t)(wr.range(997) + 11);
+            // wmLG must stay below 2^21: the runtime recomputes w9*wmLG in
+            // Lua doubles, which are only exact under 2^53. A wider multiplier
+            // silently desynchronizes the pad keystream from this C++ loop
+            // and the legitimate build fails its own seal (EXF1).
+            wmLG = 1000003u + (std::uint32_t)wr.range(999983);
+            wmLC = 12345u + (std::uint32_t)wr.range(999983);
+            std::uint32_t fd2b = 0;
+            {
+                const std::string& bl = b.blob;
+                for (size_t t1 = 1; t1 <= bl.size(); t1 += 7) {
+                    std::uint32_t x =
+                        (std::uint32_t)(std::uint8_t)bl[t1 - 1] *
+                            (std::uint32_t)(t1 % 89 + 3) +
+                        (std::uint32_t)t1;
+                    std::uint32_t y = fd2b >> 16;
+                    fd2b = (fd2b * g_bc.sfM + (x ^ y)) % 4294967296u;
+                }
+                fd2b = fd2b ^ (fd2b >> 11);
+                fd2b = (fd2b * g_bc.cmM2 + g_bc.ivM2) % 4294967296u;
+            }
+            std::uint32_t wst = (fd2b * wmCmm + wmP7) % 4294967296u;
+            for (size_t wi = 0; wi < wm.size(); ++wi) {
+                wst = (wst * wmLG + wmLC) % 4294967296u;
+                unsigned char p = (unsigned char)((wst >> 24) & 0xFFu);
+                unsigned char e = (unsigned char)((unsigned char)wm[wi] ^ p);
+                wmEnc.push_back((char)e);
+                wmSeal = (wmSeal * wmCmm + (std::uint32_t)(wm[wi] & 0xFF)
+                          + (std::uint32_t)(wi + 1) * wmP7) % 4294967296u;
+            }
+        }
+        V("WENC", wmEnc.empty() ? std::string("\"\"") : d1chain(wmEnc));
+        V("WCMM", std::to_string(wmCmm));
+        V("WP7", std::to_string(wmP7));
+        V("WLG", std::to_string(wmLG));
+        V("WLC", std::to_string(wmLC));
+        V("WSEAL", std::to_string(wmSeal));
+        V("WMA", N());
+        V("WMA2", N());
+        V("WMI", N());
+        V("WMD", N());
+        V("WMP", N());
+    }
     V("RDRS", rdrs);
     V("JK1", junkStmts(2));
     V("JK2", junkStmts(3));
@@ -3764,6 +4445,8 @@ return @MC@(e0,{})(...)
     V("K", vK);
     V("KDEF", kdefLit);
     V("FLR", vFlr);
+    V("NXT", vNxt);
+    V("GMTM", vGmt);
     V("CHR", vChr);
     V("BYT", vByt);
     V("CAT", vCat);
@@ -3776,7 +4459,6 @@ return @MC@(e0,{})(...)
     V("SMP", vSm);
     V("SUB", vSub);
     V("ALN", vAlb);
-    V("POOL", poolLit);
     V("B85", b85text);
     V("D8", vD8);
     V("B", vB);
@@ -3812,7 +4494,6 @@ return @MC@(e0,{})(...)
     V("MTH", vMth);
     V("TBL", vTbl);
     V("IVM", std::to_string(g_bc.ivM));
-    V("DBGP", vNma + "[3]");
     V("SN", vSn);
     V("SB", vSb);
     V("TT", vTt);
@@ -3901,6 +4582,7 @@ return @MC@(e0,{})(...)
     V("PPV", vPv);
     V("AN", vAn);
     V("CRA", vCra);
+    V("UV0", vUv0);
     V("JR", vJr);
     V("BL", b.bLayer ? "1" : "0");
     V("ISAB", std::getenv("EXF_NO_ISAB") ? "0" : "1");
@@ -3928,6 +4610,7 @@ return @MC@(e0,{})(...)
     V("FLD", fLd);
     V("FJT", fJt);
     V("FM0", fM0);
+    V("FMP", fMp);
     V("KVM", kvm);
     V("STT", kSt);
     V("STT2", kS2);
@@ -3991,27 +4674,19 @@ return @MC@(e0,{})(...)
             "rawget", "rawset", "rawequal", "setmetatable", "getmetatable",
             "pcall", "xpcall", "error", "assert"
         };
-        auto escName = [](const std::string& s) {
-            std::string o = "\"";
-            for (char ch : s) {
-                o += "\\";
-                o += std::to_string((unsigned char)ch);
-            }
-            o += "\"";
-            return o;
-        };
+        const std::string q9n = N(), t9n = N();
         std::unordered_set<std::string> pinnedSeen;
-        pinInit = "local " + vPin + "={} do local q9=" + vEnv + " local t9=" + vPin + "\n";
+        pinInit = "local " + vPin + "={} do local " + q9n + "=" + vEnv + " local " + t9n + "=" + vPin + "\n";
         for (const char* nm : pinned) {
-            std::string e = escName(nm);
-            pinInit += "t9[" + e + "]=q9[" + e + "]\n";
+            std::string e = d1chain(nm);
+            pinInit += t9n + "[" + e + "]=" + q9n + "[" + e + "]\n";
             pinnedSeen.insert(nm);
         }
         for (const std::string& nm : b.pinNames) {
             if (pinnedSeen.count(nm)) continue;
             pinnedSeen.insert(nm);
-            std::string e = escName(nm);
-            pinInit += "t9[" + e + "]=q9[" + e + "]\n";
+            std::string e = d1chain(nm);
+            pinInit += t9n + "[" + e + "]=" + q9n + "[" + e + "]\n";
         }
         pinInit += "end\n";
     }
@@ -4061,6 +4736,35 @@ return @MC@(e0,{})(...)
     V("VR2", std::to_string(vr2));
     V("VR3", std::to_string(vr2 + (vr2 / 3 < 8 ? 8 : vr2 / 3)));
     V("CMK", std::to_string(b.rotationEvery >= 4096 ? 2 : 6));
+    static const int kRraCandidates[] = {48271, 69621, 210843};
+    int rra = kRraCandidates[(int)rng.range(sizeof(kRraCandidates) / sizeof(int))];
+    V("RROT", std::to_string(4));
+    V("RRA", std::to_string(rra));
+    V("RRB", std::to_string((int)(rng.range(1000) * 2)));
+    {
+        std::string csLit = "{";
+        bool f9 = true;
+        std::unordered_set<int> doneOps;
+        for (auto& cse : csSlots) {
+            int canon = cse.first;
+            if (canon < 0 || canon > (int)VOP_DECOY11) continue;
+            int opid = b.opId[(size_t)canon];
+            if (!doneOps.insert(opid).second) continue;
+            std::sort(cse.second.begin(), cse.second.end());
+            cse.second.erase(std::unique(cse.second.begin(), cse.second.end()), cse.second.end());
+            if (!f9) csLit += ",";
+            f9 = false;
+            csLit += "[" + std::to_string(opid) + "]={";
+            for (size_t q = 0; q < cse.second.size(); ++q) {
+                if (q) csLit += ",";
+                csLit += std::to_string(cse.second[q]);
+            }
+            csLit += "}";
+        }
+        csLit += "}";
+        V("CSARR", "local " + vCsArr + "=" + csLit);
+    V("CSARRV", vCsArr);
+    }
     V("HOTDISP", hotdisp);
     V("HOTDISP2", hotdisp2);
     V("HOTDISP3", hotdisp3);
@@ -4137,6 +4841,7 @@ return @MC@(e0,{})(...)
 
     auto subst = [&](const std::string& t) {
         std::string o;
+        o.reserve(t.size() + t.size() / 4 + 4096);
         std::unordered_map<std::string, std::string> map(vars.begin(), vars.end());
         size_t pos = 0;
         while (pos < t.size()) {
@@ -4169,6 +4874,127 @@ return @MC@(e0,{})(...)
 
     double e3 = tick2();
     double m4 = tick2();
+    V("D1", vD1n);
+    V("TFN", vTfn);
+    V("TTB", vTtb);
+    V("GTB", vGtb);
+    V("GTF", vGtf);
+    V("APC", vApc);
+    V("TFNX", d1chain("function"));
+    V("TTBX", d1chain("table"));
+    V("TSTX", d1chain("string"));
+    V("TST", vTst);
+    V("EXF1X", d1chain("EXF1"));
+    V("LDXIDX", d1chain("ldexp"));
+    V("TBLFE", vEnv + "[" + d1chain("table") + "]");
+    V("CATFE", vTbl + "[" + d1chain("concat") + "]");
+    V("MTHFE", vEnv + "[" + d1chain("math") + "]");
+    V("FLRFE", vMth + "[" + d1chain("floor") + "]");
+    V("ERRFE", vEnv + "[" + d1chain("error") + "]");
+    V("NXTFE", vEnv + "[" + d1chain("next") + "]");
+    V("GMTFE", vEnv + "[" + d1chain("getmetatable") + "]");
+    V("XPFE", vEnv + "[" + d1chain("xpcall") + "]");
+    {
+        auto gcond = [&](const std::string& var, bool isFn, int form) -> std::string {
+            const std::string& tl = isFn ? vTfn : vTtb;
+            const std::string& gt = isFn ? vGtf : vGtb;
+            switch (form) {
+                case 0: return "type(" + var + ")~=" + tl;
+                case 1: return "type(" + var + ")==" + tl;
+                case 2: return "not(type(" + var + ")==" + tl + ")";
+                case 3: return "not rawequal(type(" + var + ")," + tl + ")";
+                default: return "not " + gt + "[type(" + var + ")]";
+            }
+        };
+        auto gstmt = [&](const std::vector<std::pair<std::string, bool>>& items,
+                         int form, bool pos) -> std::string {
+            std::string conds;
+            for (size_t i = 0; i < items.size(); ++i) {
+                if (i) conds += (pos ? " and " : " or ");
+                conds += gcond(items[i].first, items[i].second, form);
+            }
+            if (pos) return "if " + conds + " then else " + vWp + "() end";
+            return "if " + conds + " then " + vWp + "() end";
+        };
+        auto pickF = [&](const std::vector<std::pair<std::string, bool>>& items) -> std::string {
+            int form = (int)rng.range(5);
+            return gstmt(items, form, form == 1);
+        };
+        V("GUARD_ENV", pickF({{vEnv, false}}));
+        V("GUARD_STRM", pickF({{vStr, false}, {vMth, false}, {vTbl, false}}));
+        V("GUARD_FNA", pickF({{vByt, true}, {vChr, true}, {vSub, true}}));
+        V("GUARD_FNB", pickF({{vSln, true}, {vSrp, true}, {vCat, true}, {vFlr, true},
+                              {vNxt, true}, {vGmt, true}}));
+        V("GUARD_TABS", pickF({{vXt, false}, {vAt, false}, {vOt, false}}));
+        V("GUARD_SU", pickF({{vSel, true}, {vUpk, true}}));
+        V("GUARD_XP", pickF({{vXp, true}}));
+        auto buildProbe = [&](const std::string& lv) -> std::string {
+            int pn = 3 + (int)rng.range(2);
+            int pb[4];
+            for (int i = 0; i < pn; ++i) pb[i] = 97 + (int)rng.range(26);
+            std::string pa = vChr + "(" + std::to_string(pb[0]);
+            for (int i = 1; i < pn; ++i) pa += "," + std::to_string(pb[i]);
+            pa += ")";
+            std::vector<std::string> ck;
+            int pi1 = (int)rng.range(pn);
+            ck.push_back(vByt + "(" + pa + "," + std::to_string(pi1 + 1) + ")~=" +
+                         std::to_string(pb[pi1]));
+            int pi2 = (int)rng.range(pn);
+            ck.push_back(vByt + "(" + vChr + "(" + std::to_string(pb[pi2]) + "),1)~=" +
+                         std::to_string(pb[pi2]));
+            int sA = (int)rng.range(pn - 1);
+            int sB = sA + 1 + (int)rng.range(pn - 1 - sA);
+            std::string sexp = vChr + "(" + std::to_string(pb[sA]);
+            for (int i = sA + 1; i <= sB; ++i) sexp += "," + std::to_string(pb[i]);
+            sexp += ")";
+            ck.push_back(vSub + "(" + pa + "," + std::to_string(sA + 1) + "," +
+                         std::to_string(sB + 1) + ")~=" + sexp);
+            ck.push_back(vSln + "(" + pa + ")~=" + std::to_string(pn));
+            int rp = 2 + (int)rng.range(2);
+            std::string rexp = pa;
+            for (int i = 1; i < rp; ++i) rexp += ".." + pa;
+            ck.push_back(vSrp + "(" + pa + "," + std::to_string(rp) + ")~=" + rexp);
+            int af = 2 + (int)rng.range(97), bf = 1 + (int)rng.range(9);
+            ck.push_back(vFlr + "(" + std::to_string(af) + "." + std::to_string(bf) +
+                         ")~=" + std::to_string(af));
+            int cf = 2 + (int)rng.range(97), df = 1 + (int)rng.range(9);
+            ck.push_back(vFlr + "(-" + std::to_string(cf) + "." + std::to_string(df) +
+                         ")~=" + std::to_string(-(cf + 1)));
+            if (lv == vPb) {
+                int j1 = 1 + (int)rng.range(999), j2 = 1 + (int)rng.range(999),
+                    j3 = 1 + (int)rng.range(999);
+                int sk = 2 + (int)rng.range(2);
+                ck.push_back(vSel + "(" + std::to_string(sk) + "," + std::to_string(j1) +
+                             "," + std::to_string(j2) + "," + std::to_string(j3) + ")~=" +
+                             std::to_string(sk == 2 ? j2 : j3));
+            }
+            for (size_t i = ck.size(); i > 1; --i) {
+                size_t k2 = (size_t)rng.range((std::uint32_t)i);
+                std::string tmpc = ck[k2];
+                ck[k2] = ck[i - 1];
+                ck[i - 1] = tmpc;
+            }
+            std::string conds;
+            for (size_t i = 0; i < ck.size(); ++i) {
+                if (i) conds += " or ";
+                conds += ck[i];
+            }
+            return "local " + lv + "=" + pa + " if " + conds + " then " + vWp + "() end";
+        };
+        V("PROBE_A", buildProbe(vPa));
+        V("PROBE_B", buildProbe(vPb));
+        {
+            const std::string lx = idMap.count("ldx") ? idMap["ldx"] : std::string("ldx");
+            int form = (int)rng.range(4);
+            std::string cond;
+            if (form == 0) cond = "not(type(" + lx + ")==" + vTfn + ")";
+            else if (form == 1) cond = "not rawequal(type(" + lx + ")," + vTfn + ")";
+            else if (form == 2) cond = vGtf + "[type(" + lx + ")]~=1";
+            else cond = "type(" + lx + ")~=" + vTfn;
+            V("LDXG", "if " + cond + " then " + lx +
+                          "=function(m,e) return m*2^e end end");
+        }
+    }
     std::string out = subst(tmpl);
     {
         const std::pair<const char*, const std::string*> stab[] = {
@@ -4272,10 +5098,18 @@ return @MC@(e0,{})(...)
             suf = " end)(...)";
             break;
         case 2:
-            pre = "return (table.unpack or unpack)({true," + escStr("exfuscator") +
+        {
+            std::string dkEsc = "\"";
+            int dkl = 6 + (int)rng.range(7);
+            for (int di = 0; di < dkl; ++di) {
+                dkEsc += "\\" + std::to_string(97 + (int)rng.range(26));
+            }
+            dkEsc += "\"";
+            pre = "return (table.unpack or unpack)({true," + dkEsc +
                   ",0x41,(function(...)";
             suf = " end)(...)})";
             break;
+        }
         case 3:
             pre = "return ({[1]=function(...)";
             suf = " end})[1](...)";
