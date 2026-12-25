@@ -1,0 +1,73 @@
+# recovered instruction set
+
+    op  kind         roles                                        body
+--------------------------------------------------------------------------------------------------------------
+     2  DECOY                                                     if (F[2]*181244+(F[2]%69)*13472190+3943213)%29072599==288239
+     9  DECOY                                                     if ((F[2]*385820+17545812)%29072599+1186841)%29072599==24190
+    13  CMPJMP       ca=2 k=5 target=-1                           if (R[2]==K[5]) then local zq if JC then zq=JC[pc-1]
+    17  DECOY                                                     if (F[2]*415548+(F[2]%81)*16473480+174290)%29072599==2150987
+    21  DECOY                                                     if (F[2]*F[2]+F[2]*773760+14528526)%29072599==27018754 then 
+    22  DECOY                                                     if (F[2]*852052-23319173+4*29072599)%29072599==17700118 then
+    32  DECOY                                                     if (F[2]*F[2]+F[2]*952634+28541319)%29072599==10774548 then 
+    35  DECOY                                                     if (F[2]*F[2]+F[2]*82624+28448980)%29072599==12677698 then r
+    36  DECOY                                                     if (F[2]*795113+3811957)%29072599==27954604 then error(95001
+    41  DECOY                                                     if ((((F[2]+316394)%29072599)%hb*481+8236182)%29072599==1633
+    44  DECOY                                                     if ((F[2]*3653+(F[2]%17)*2692+21851204)%29072599==7939562) t
+    50  FUSED                                                     R[2]=R[3] R[9]=R[10]
+    51  CMPJMP                                                    if F[3]==0 then R[2]={[cw]=(cv(R[2](R[2+1],R[2+2])))} elseif
+    57  DECOY                                                     if (F[2]*882733-2454035+4*29072599)%29072599==1266116 then e
+    61  DECOY                                                     if ((F[2]+510690)%29072599*25578849)%29072599==4452000 then 
+    62  DECOY                                                     if (F[2]*F[2]+F[2]*309057+6502853)%29072599==9294349 then re
+    77  DECOY                                                     if (F[2]*86621+(F[2]%36)*10386037+28753064)%29072599==233904
+    81  ARITH        b=3 c=4 dst=2                                R[2]=R[3]-R[4]
+        ARITH        (variant)                                    R[2]=R[3]-R[4]
+        ARITH        (variant)                                    R[2]=R[3]-R[4]
+    89  DECOY                                                     if ((((F[2]+452708)%29072599)%hb*2009+22630089)%29072599==16
+    91  DECOY                                                     if (F[2]*844332-21707885+4*29072599)%29072599==3981248 then 
+    93  DECOY                                                     if (F[2]*289864+(F[2]%88)*4488484+27630535)%29072599==190989
+    95  NOP                                                       if not S.vo then S.vo={} S.vo=S.vo
+    96  LOOPDEC      a=2                                          R[2]=R[2]-1 local zq if JC then zq=JC[pc-1]
+   102  GETT         dst=2 imm=6                                  R[2]=R[3][F[6]]
+   103  CONCAT       b=3 dst=2 k=5                                R[2]=R[3]..K[5]
+   106  SETLIST      dst=3                                        for aao=F[3]+1,F[4] do R[3]=R[3]..R[X]
+        SETLIST      (variant)                                    for aao=F[3]+1,F[4] do R[3]=R[3]..R[X]
+        SETLIST      (variant)                                    for qi=F[3]+1,F[4] do R[3]=R[3]..R[X]
+   110  NEWTABLE     dst=2                                        R[2]={}
+   112  UNM          b=3 dst=2                                    R[2]=-R[3]
+        UNM          (variant)                                    R[2]=-R[3]
+        UNM          (variant)                                    R[2]=-R[3]
+   114  DECOY                                                     HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+   115  CMPJMP                                                    if F[3]==0 then R[2]={[cw]=(cv(agtR[2+1]))} elseif F[3]==2 t
+   117  SETLIST      dst=2                                        for aao=1,F[3] do ajb[F[2]+aao-1+base]=(R[2][cw])[aao]
+   127  MOVE         b=3 dst=2                                    R[2]=R[3]
+   128  FUSED                                                     R[2]=R[3] R[9]=R[10] R[14]=R[15] R[18]=K[21] R[22]=R[23]
+   130  FUSED                                                     R[2]=R[3] R[9]=R[10] R[14]=R[15]+R[16] R[18]=R[19]
+   131  FORLOOP      a=2                                          R[2]=R[2]+1 if R[2]<=R[2+1] then R[2+3]=R[2] local zq if JC 
+   137  CONCAT       b=3 c=4 dst=2                                R[2]=R[3]..R[4]
+   139  SETT         b=3 k=4 value=-1                             R[3][R[4]]=R[2]
+   140  CALL         dst=2                                        R[2]=(cv(itR[2]))[1] R[2+1]=(cv(itR[2]))[2] R[2+2]=(cv(itR[2
+   142  NOP                                                       local zq if JC then zq=JC[pc-1]
+   152  LOADNIL      dst=2                                        R[2]=nil
+        LOADNIL      (variant)                                    R[2]=nil
+        LOADNIL      (variant)                                    R[2]=nil
+   153  LOADK        dst=2 k=5                                    R[2]=K[5]
+        LOADK        (variant)                                    R[2]=K[5]
+        LOADK        (variant)                                    R[2]=K[5]
+   156  LOADI        dst=2 imm=6                                  R[2]=F[6]
+   157  RET0         count=0                                      HALT={n=0} return -1
+   178  JMP          table_key=6                                  pc=CTX[6386804][F[6]]
+   181  CMPJMP                                                    if (GM[K[5]])~=nil then R[2]=(GM[K[5]])[1] else R[2]=gh(K[5]
+        CMPJMP       (variant)                                    if (GM[K[5]])~=nil then R[2]=(GM[K[5]])[1] else R[2]=gh(K[5]
+        GETGLOBAL    (variant)                                    R[2]=gh(K[5],ST)
+        GLOBAL       (variant)                                    GM[K[5]] or nil if GM and~=nil then R[2]=GM and[1] else R[2]
+   193  RET1         b=2 count=1                                  HALT={n=1,R[2]} return -1
+   204  DECOY                                                     if ((((F[2]+126735)%29072599)%hb*834+16681617)%29072599==752
+   208  LOADBOOL     dst=2 value=-1                               R[2]=true
+   210  DECOY                                                     if ((((F[2]+862293)%29072599)%hb*1394+309067)%29072599==2366
+   212  ARITH        b=3 c=4 dst=2                                R[2]=R[3]*R[4]
+        ARITH        (variant)                                    R[2]=R[3]*R[4]
+        ARITH        (variant)                                    R[2]=R[3]*R[4]
+   235  ARITH        b=3 c=4 dst=2                                R[2]=R[3]+R[4]
+   243  LOADBOOL     dst=2 value=-1                               R[2]=false
+   244  DECOY                                                     if ((((F[2]+806203)%29072599)%hb*2029+8674753)%29072599==281
+   248  DECOY                                                     if (F[2]*463926-24603402+4*29072599)%29072599==11683638 then

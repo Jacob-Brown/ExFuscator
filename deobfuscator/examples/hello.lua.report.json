@@ -1,0 +1,62 @@
+{
+  "artefacts": {
+    "dump": "out/hello.lua.work/dump.json",
+    "isa": "out/hello.lua.ops.txt",
+    "listing": "out/hello.lua.listing.txt",
+    "lua": "out/hello.lua"
+  },
+  "behavioural_confidence": {
+    "exact": 45,
+    "inferred": 2,
+    "unknown": 7
+  },
+  "container": {
+    "constants": 93,
+    "displacement_size": 89,
+    "index": 1,
+    "instructions": 136,
+    "prototypes": 8
+  },
+  "input": "/home/user/ExFuscator/deobfuscator/tests/samples/hello.obf.lua",
+  "lift": {
+    "decoy": 38,
+    "instructions": 136,
+    "protos": 8,
+    "returns": 8,
+    "statements": 138,
+    "unknown": 0,
+    "unresolved_branch": 8
+  },
+  "luajit": "/tmp/luajit/src/luajit",
+  "opcodes": {
+    "kinds": {
+      "ARITH": 3,
+      "CALL": 1,
+      "CMPJMP": 4,
+      "CONCAT": 2,
+      "DECOY": 22,
+      "FORLOOP": 1,
+      "FUSED": 3,
+      "GETT": 1,
+      "JMP": 1,
+      "LOADBOOL": 2,
+      "LOADI": 1,
+      "LOADK": 1,
+      "LOADNIL": 1,
+      "LOOPDEC": 1,
+      "MOVE": 1,
+      "NEWTABLE": 1,
+      "NOP": 2,
+      "RET0": 1,
+      "RET1": 1,
+      "SETLIST": 2,
+      "SETT": 1,
+      "UNM": 1
+    },
+    "missing": [],
+    "recovered": 54,
+    "used": 54
+  },
+  "output": "/home/user/ExFuscator/deobfuscator/out/hello.lua",
+  "workdir": "/home/user/ExFuscator/deobfuscator/out/hello.lua.work"
+}
