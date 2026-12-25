@@ -1,0 +1,152 @@
+=== prototype 1: 58 instructions, 16 constants
+     1  op178   JMP        --   ; pc=CTX[6386804][F[6]]
+     2  op95    NOP        -- no effect   ; if not S.vo then S.vo={} S.vo=S.vo
+     3  op110   NEWTABLE   R[4] = {}   ; R[2]={}
+     4  op156   LOADI      R[5] = 1   ; R[2]=F[6]
+     5  op156   LOADI      R[6] = 5   ; R[2]=F[6]
+     6  op96    LOOPDEC    R[5] = R[5] - 1   ; R[2]=R[2]-1 local zq if JC then zq=JC[pc-1]
+     7  op128   FUSED      R[9] = R[4]; R[10] = R[8]; R[11] = R[3]; R[13] = K[1]; R[14] = R[8]   ; R[2]=R[3] R[9]=R[10] R[14]=R[15] R[18]=K[21] R[22]=R[23]
+     8  op137   CONCAT     R[12] = R[13] .. R[14]   ; R[2]=R[3]..R[4]
+     9  op115   CMPJMP     --   ; if F[3]==0 then R[2]={[cw]=(cv(agtR[2+1]))} elseif F[3]==2 then R[2]=(cv(agtR[2+1]))[1] el
+    10  op117   SETLIST    -- bulk table construction (see body comment)   ; for aao=1,F[3] do ajb[F[2]+aao-1+base]=(R[2][cw])[aao]
+    11  op139   SETT       R[9][K[10]] = R[2]   ; R[3][R[4]]=R[2]
+    12  op131   FORLOOP    R[5] = R[5] + 1   ; R[2]=R[2]+1 if R[2]<=R[2+1] then R[2+3]=R[2] local zq if JC then zq=JC[pc-1]
+    13  op156   LOADI      R[5] = 0   ; R[2]=F[6]
+    14  op204   DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+126735)%29072599)%hb*834+16681617)%29072599==7521892) then return -1
+    15  op181   CMPJMP     --   ; if (GM[K[5]])~=nil then R[2]=(GM[K[5]])[1] else R[2]=gh(K[5],ST)
+    16  op91    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*844332-21707885+4*29072599)%29072599==3981248 then error(9500116,0)
+    17  op50    FUSED      R[22] = R[21]; R[7] = R[4]   ; R[2]=R[3] R[9]=R[10]
+    18  op115   CMPJMP     --   ; if F[3]==0 then R[2]={[cw]=(cv(agtR[2+1]))} elseif F[3]==2 then R[2]=(cv(agtR[2+1]))[1] el
+    19  op117   SETLIST    -- bulk table construction (see body comment)   ; for aao=1,F[3] do ajb[F[2]+aao-1+base]=(R[2][cw])[aao]
+    20  op140   CALL       R[6] = --[[ call sequence, see comment ]] nil   ; R[2]=(cv(itR[2]))[1] R[2+1]=(cv(itR[2]))[2] R[2+2]=(cv(itR[2]))[3] else R[2]=ay R[2+1]=R[2
+    21  op130   FUSED      R[12] = R[5]; R[13] = R[9]; R[11] = R[12] + R[13]; R[5] = R[11]   ; R[2]=R[3] R[9]=R[10] R[14]=R[15]+R[16] R[18]=R[19]
+    22  op142   NOP        -- no effect   ; local zq if JC then zq=JC[pc-1]
+    23  op181   CMPJMP     --   ; if (GM[K[5]])~=nil then R[2]=(GM[K[5]])[1] else R[2]=gh(K[5],ST)
+    24  op127   MOVE       R[8] = R[4]   ; R[2]=R[3]
+    25  op102   GETT       R[7] = nil[nil]   ; R[2]=R[3][F[6]]
+    26  op115   CMPJMP     --   ; if F[3]==0 then R[2]={[cw]=(cv(agtR[2+1]))} elseif F[3]==2 then R[2]=(cv(agtR[2+1]))[1] el
+    27  op181   CMPJMP     --   ; if (GM[K[5]])~=nil then R[2]=(GM[K[5]])[1] else R[2]=gh(K[5],ST)
+    28  op153   LOADK      R[7] = K[5]   ; R[2]=K[5]
+    29  op127   MOVE       R[8] = R[5]   ; R[2]=R[3]
+    30  op51    CMPJMP     --   ; if F[3]==0 then R[2]={[cw]=(cv(R[2](R[2+1],R[2+2])))} elseif F[3]==2 then R[2]=(cv(R[2](R[
+    31  op157   RET0       return   ; HALT={n=0} return -1
+    32  op156   LOADI      R[25] = 690   ; R[2]=F[6]
+    33  op22    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*852052-23319173+4*29072599)%29072599==17700118 then error(950087,0)
+    34  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    35  op156   LOADI      R[25] = 83   ; R[2]=F[6]
+    36  op41    DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+316394)%29072599)%hb*481+8236182)%29072599==16334685) then return -1
+    37  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    38  op156   LOADI      R[25] = 988   ; R[2]=F[6]
+    39  op204   DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+126735)%29072599)%hb*834+16681617)%29072599==7521892) then return -1
+    40  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    41  op156   LOADI      R[25] = 375   ; R[2]=F[6]
+    42  op36    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*795113+3811957)%29072599==27954604 then error(9500111,0)
+    43  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    44  op156   LOADI      R[25] = 530   ; R[2]=F[6]
+    45  op57    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*882733-2454035+4*29072599)%29072599==1266116 then error(9500102,0)
+    46  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    47  op156   LOADI      R[25] = 219   ; R[2]=F[6]
+    48  op248   DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*463926-24603402+4*29072599)%29072599==11683638 then error(950091,0)
+    49  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    50  op156   LOADI      R[25] = 70   ; R[2]=F[6]
+    51  op62    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*F[2]+F[2]*309057+6502853)%29072599==9294349 then return -1
+    52  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    53  op156   LOADI      R[25] = 856   ; R[2]=F[6]
+    54  op89    DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+452708)%29072599)%hb*2009+22630089)%29072599==16379649) then return -1
+    55  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    56  op156   LOADI      R[25] = 864   ; R[2]=F[6]
+    57  op244   DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+806203)%29072599)%hb*2029+8674753)%29072599==28109862) then return -1
+    58  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+
+=== prototype 2: 35 instructions, 15 constants
+     1  op178   JMP        --   ; pc=CTX[6386804][F[6]]
+     2  op153   LOADK      R[4] = K[6]   ; R[2]=K[5]
+     3  op127   MOVE       R[5] = R[2]   ; R[2]=R[3]
+     4  op106   SETLIST    -- bulk table construction (see body comment)   ; for aao=F[3]+1,F[4] do R[3]=R[3]..R[X]
+     5  op156   LOADI      R[9] = 713   ; R[2]=F[6]
+     6  op156   LOADI      R[10] = 713   ; R[2]=F[6]
+     7  op156   LOADI      R[11] = 0   ; R[2]=F[6]
+     8  op13    CMPJMP     --   ; if (R[2]==K[5]) then local zq if JC then zq=JC[pc-1]
+     9  op178   JMP        --   ; pc=CTX[6386804][F[6]]
+    10  op178   JMP        --   ; pc=CTX[6386804][F[6]]
+    11  op9     DECOY      -- decoy: anti-tamper guard, no effect   ; if ((F[2]*385820+17545812)%29072599+1186841)%29072599==24190008 then return -1
+    12  op81    ARITH      R[10] = R[10] - R[9]   ; R[2]=R[3]-R[4]
+    13  op212   ARITH      R[10] = R[10] * R[9]   ; R[2]=R[3]*R[4]
+    14  op235   ARITH      R[10] = R[9] + R[10]   ; R[2]=R[3]+R[4]
+    15  op103   CONCAT     R[3] = R[3] .. nil   ; R[2]=R[3]..K[5]
+    16  op127   MOVE       R[4] = R[3]   ; R[2]=R[3]
+    17  op193   RET1       return R[2]   ; HALT={n=1,R[2]} return -1
+    18  op156   LOADI      R[18] = 258   ; R[2]=F[6]
+    19  op21    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*F[2]+F[2]*773760+14528526)%29072599==27018754 then return -1
+    20  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    21  op156   LOADI      R[18] = 471   ; R[2]=F[6]
+    22  op35    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*F[2]+F[2]*82624+28448980)%29072599==12677698 then return -1
+    23  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    24  op156   LOADI      R[18] = 599   ; R[2]=F[6]
+    25  op44    DECOY      -- decoy: anti-tamper guard, no effect   ; if ((F[2]*3653+(F[2]%17)*2692+21851204)%29072599==7939562) then return -1
+    26  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    27  op156   LOADI      R[18] = 110   ; R[2]=F[6]
+    28  op32    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*F[2]+F[2]*952634+28541319)%29072599==10774548 then return -1
+    29  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    30  op156   LOADI      R[18] = 715   ; R[2]=F[6]
+    31  op61    DECOY      -- decoy: anti-tamper guard, no effect   ; if ((F[2]+510690)%29072599*25578849)%29072599==4452000 then error(9500115,0)
+    32  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+    33  op156   LOADI      R[18] = 771   ; R[2]=F[6]
+    34  op210   DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+862293)%29072599)%hb*1394+309067)%29072599==23664630) then return -1
+    35  op114   DECOY      -- decoy: anti-tamper guard, no effect   ; HALT=(gd(ajb,base,F[2],F[2]+F[3]-2) aaj.n=F[3]-1)
+
+=== prototype 3: 8 instructions, 11 constants
+     1  op156   LOADI      R[1] = 67231   ; R[2]=F[6]
+     2  op17    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*415548+(F[2]%81)*16473480+174290)%29072599==21509879 then return -1
+     3  op156   LOADI      R[2] = 73223   ; R[2]=F[6]
+     4  op212   ARITH      R[3] = R[1] * R[2]   ; R[2]=R[3]*R[4]
+     5  op156   LOADI      R[4] = 9175   ; R[2]=F[6]
+     6  op235   ARITH      R[5] = R[3] + R[4]   ; R[2]=R[3]+R[4]
+     7  op2     DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*181244+(F[2]%69)*13472190+3943213)%29072599==28823963 then return -1
+     8  op193   RET1       return R[2]   ; HALT={n=1,R[2]} return -1
+
+=== prototype 4: 5 instructions, 10 constants
+     1  op112   UNM        R[3] = -R[1]   ; R[2]=-R[3]
+     2  op127   MOVE       R[1] = R[1]   ; R[2]=R[3]
+     3  op152   LOADNIL    R[4] = nil   ; R[2]=nil
+     4  op152   LOADNIL    R[1] = nil   ; R[2]=nil
+     5  op157   RET0       return   ; HALT={n=0} return -1
+
+=== prototype 5: 6 instructions, 10 constants
+     1  op208   LOADBOOL   R[1] = true   ; R[2]=true
+     2  op112   UNM        R[3] = -R[2]   ; R[2]=-R[3]
+     3  op152   LOADNIL    R[4] = nil   ; R[2]=nil
+     4  op153   LOADK      R[2] = K[2]   ; R[2]=K[5]
+     5  op156   LOADI      R[3] = 949891   ; R[2]=F[6]
+     6  op157   RET0       return   ; HALT={n=0} return -1
+
+=== prototype 6: 9 instructions, 10 constants
+     1  op127   MOVE       R[4] = R[3]   ; R[2]=R[3]
+     2  op243   LOADBOOL   R[2] = false   ; R[2]=false
+     3  op127   MOVE       R[3] = R[4]   ; R[2]=R[3]
+     4  op208   LOADBOOL   R[4] = true   ; R[2]=true
+     5  op112   UNM        R[1] = -R[4]   ; R[2]=-R[3]
+     6  op77    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*86621+(F[2]%36)*10386037+28753064)%29072599==23390415 then return -1
+     7  op93    DECOY      -- decoy: anti-tamper guard, no effect   ; if (F[2]*289864+(F[2]%88)*4488484+27630535)%29072599==19098927 then return -1
+     8  op210   DECOY      -- decoy: anti-tamper guard, no effect   ; if ((((F[2]+862293)%29072599)%hb*1394+309067)%29072599==23664630) then return -1
+     9  op157   RET0       return   ; HALT={n=0} return -1
+
+=== prototype 7: 6 instructions, 10 constants
+     1  op127   MOVE       R[1] = R[1]   ; R[2]=R[3]
+     2  op152   LOADNIL    R[1] = nil   ; R[2]=nil
+     3  op153   LOADK      R[1] = K[3]   ; R[2]=K[5]
+     4  op112   UNM        R[4] = -R[3]   ; R[2]=-R[3]
+     5  op152   LOADNIL    R[4] = nil   ; R[2]=nil
+     6  op193   RET1       return R[2]   ; HALT={n=1,R[2]} return -1
+
+=== prototype 8: 9 instructions, 11 constants
+     1  op153   LOADK      R[2] = K[2]   ; R[2]=K[5]
+     2  op153   LOADK      R[4] = K[5]   ; R[2]=K[5]
+     3  op156   LOADI      R[3] = 402763   ; R[2]=F[6]
+     4  op152   LOADNIL    R[4] = nil   ; R[2]=nil
+     5  op243   LOADBOOL   R[2] = false   ; R[2]=false
+     6  op112   UNM        R[4] = -R[1]   ; R[2]=-R[3]
+     7  op153   LOADK      R[2] = K[3]   ; R[2]=K[5]
+     8  op152   LOADNIL    R[3] = nil   ; R[2]=nil
+     9  op157   RET0       return   ; HALT={n=0} return -1
+
